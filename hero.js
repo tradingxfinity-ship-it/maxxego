@@ -32,9 +32,12 @@ let sweep=null,color='';
 function paintOver(next,first,dir){   // slide a panel of the new color across, then make it the background
   if(sweep){sweep.cancel();sweep=null}
   if(first||calm.matches){root.style.setProperty('--bg',color=next);return}
-  root.style.setProperty('--bg',color);color=next;const w=$('.wash');w.style.background=next;w.style.visibility='visible';
-  const a=sweep=w.animate([{transform:`translateX(${dir*112}%) skewX(-12deg)`},{transform:'translateX(0) skewX(-12deg)'}],{duration:520,easing:'cubic-bezier(.6,0,.2,1)'});
-  a.onfinish=()=>{root.style.setProperty('--bg',next);w.style.visibility='hidden';sweep=null}}
+  root.style.setProperty('--bg',color);color=next;
+  // the nav bar gets the same panel, moved over so the slanted edge runs in one line through both
+  const h=$('.hero').offsetHeight,lean=Math.tan(12*Math.PI/180)*(h+$('.bar').offsetHeight)/2,all=[[$('.hero .wash'),0],[$('.bar .wash'),lean]],far=dir*$('.hero .wash').offsetWidth*1.06;
+  const runs=all.map(([w,x])=>{w.style.background=next;w.style.visibility='visible';return w.animate([{transform:`translateX(${far+x}px) skewX(-12deg)`},{transform:`translateX(${x}px) skewX(-12deg)`}],{duration:560,easing:'cubic-bezier(.5,0,.25,1)'})});
+  sweep={cancel:()=>runs.forEach(r=>r.cancel())};
+  runs[0].onfinish=()=>{root.style.setProperty('--bg',next);all.forEach(([w])=>w.style.visibility='hidden');sweep=null}}
 function slam(big){
   document.querySelectorAll('.hero .x').forEach(e=>{const s=e.classList.contains('l')?-1:1;
     e.animate(big?[{transform:`translateX(${s*105}%)`,easing:'cubic-bezier(.6,0,1,.7)'},{transform:'none',offset:.5,easing:'ease-out'},{transform:`translateX(${s*2.2}%)`,offset:.68,easing:'ease-in'},{transform:'none'}]
@@ -49,8 +52,8 @@ async function show(i,dir){
   if(me!==busy)return;
   const oldCans=document.querySelectorAll('.spin'),oldFruit=document.querySelectorAll('.bit');
   root.classList.toggle('ready',!first);   // colors fade only when flipping, not on arrival
-  paintOver(f.bg,first,dir);root.style.setProperty('--text',f.text);$('meta[name=theme-color]').content=f.bg;
-  $('h2').textContent=f.name;$('.notes').textContent=(f.kind?'Limited edition. ':'')+f.notes;
+  paintOver(f.bg,first,dir);root.style.setProperty('--text',f.text);$('meta[name=theme-color]').content=f.bg;window.flavorNow=i;dispatchEvent(new CustomEvent('flavor',{detail:i}));
+  $('.flavor h2').textContent=f.name;$('.notes').textContent=(f.kind?'Limited edition. ':'')+f.notes;
   const body=wrap(can,'spin');$('.stage').append(body);const fruit=parts.map(([e,side])=>{const w=wrap(e,'bit');$('.burst.'+side).append(w);return w});
   if(!first||from()>=0)history.replaceState(null,'','#'+f.id);
   if(calm.matches){oldCans.forEach(e=>e.remove());oldFruit.forEach(e=>e.remove())}

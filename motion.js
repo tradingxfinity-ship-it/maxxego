@@ -9,5 +9,7 @@ once(show,{threshold:.3},async()=>{await Promise.race([ready,new Promise(r=>setT
 story.classList.add('away');new IntersectionObserver(e=>story.classList.toggle('away',!e.at(-1).isIntersecting)).observe(story);
 const mark=document.querySelector('.mark');
 once(mark,{threshold:.7},()=>{mark.classList.add('hit');mark.querySelectorAll('.slam').forEach(e=>{const s=e.classList.contains('l')?-1:1;
-  e.animate([{transform:`translateX(${s*100}vw)`,easing:'cubic-bezier(.6,0,1,.75)'},{transform:'none',offset:.55,easing:'ease-out'},{transform:`translateX(${s*.09}em)`,offset:.72,easing:'ease-in'},{transform:'none'}],{duration:850})})});
+  e.animate([{transform:`translateX(${s*100}vw)`,easing:'cubic-bezier(.6,0,1,.75)'},{transform:'none',offset:.55,easing:'ease-out'},{transform:`translateX(${s*.09}em)`,offset:.72,easing:'ease-in'},{transform:'none'}],{duration:850})});
+  // the hit makes the can jump
+  mark.querySelector('.stand').animate([{translate:'0 0',easing:'ease-out'},{translate:'0 -11%',rotate:'7deg',offset:.4,easing:'ease-in'},{translate:'0 0',rotate:'0deg',offset:.75,easing:'ease-out'},{translate:'0 -1.5%',offset:.88,easing:'ease-in'},{translate:'0 0'}],{duration:640,delay:440})});
 })();

@@ -8,14 +8,24 @@
 <meta name="theme-color" content="#D5273A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=61">
 </head>
 <body id="top">
-<header class="bar">
-  <a class="logo" href="#top" aria-label="Maxx Ego, back to top">MAXX EGO</a>
-  <nav aria-label="Main"><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a></nav>
-  <a class="buy" href="#buy">Where to buy</a>
-  <details class="menu"><summary>Menu</summary><div><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a><a href="#buy">Where to buy</a></div></details>
+<header class="bar" data-tone="hero">
+  <div class="paint" aria-hidden="true"><i class="wash"></i></div>
+  <a class="logo" href="#top" aria-label="Maxx Ego, back to top">MA<i>X</i><i>X</i> EGO</a>
+  <nav aria-label="Main">
+    <button type="button" class="link" data-for="flavors" aria-expanded="false" aria-controls="tray"><span>Flavors</span></button>
+    <a class="link" data-for="story" href="#story"><span>Our story</span></a>
+    <a class="link" data-for="inside" href="#inside"><span>What’s inside</span></a>
+  </nav>
+  <a class="buy" href="#buy"><img class="now" src="img/mini/fierce-punch.webp" alt="" width="85" height="230"><span>Where to buy</span></a>
+  <button type="button" class="open" aria-expanded="false" aria-controls="sheet"><span>Menu</span><i aria-hidden="true"></i></button>
+  <div class="tray picks" id="tray"></div>
+  <div class="sheet" id="sheet">
+    <nav aria-label="Menu"><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a><a href="#buy">Where to buy</a></nav>
+    <div class="picks"></div>
+  </div>
 </header>
 <main>
 <section class="hero" id="hero" aria-label="Flavor picker">
@@ -153,18 +163,40 @@
 </main>
 
 <footer>
-  <p class="mark" role="img" aria-label="Maxx Ego"><span aria-hidden="true">MA</span><span class="slam l" aria-hidden="true">X</span><span class="slam r" aria-hidden="true">X</span><span aria-hidden="true"> EGO</span></p>
   <div class="cols">
     <nav aria-label="Footer"><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a><a href="#buy">Where to buy</a><a href="#news">Launch news</a></nav>
-    <p>Instagram and TikTok<br><b>@MaxxEgoEnergy</b></p>
-    <p class="warn">Contains caffeine: 180 mg per can. Not recommended for children, people who are pregnant or nursing, or people sensitive to caffeine.</p>
+    <div class="follow">
+      <!-- PLACEHOLDER: turn these into links once the accounts are confirmed -->
+      <p class="at">@MaxxEgoEnergy</p>
+      <p>On Instagram and TikTok</p>
+      <p class="warn">Contains caffeine: 180 mg per can. Not recommended for children, people who are pregnant or nursing, or people sensitive to caffeine.</p>
+      <a class="up" href="#top"><span>Back to the top</span></a>
+    </div>
+    <!-- A joke version of the label on the back of a can. The sugar and caffeine lines are draft figures. -->
+    <div class="label">
+      <h2>Ego facts</h2>
+      <p>1 serving per can. Don’t share.</p>
+      <dl>
+        <div class="most"><dt>Ego</dt><dd>100%</dd></div>
+        <div><dt>Confidence</dt><dd>Full</dd></div>
+        <div><dt>Second thoughts</dt><dd>0</dd></div>
+        <div><dt>Sugar</dt><dd>0 g</dd></div>
+        <div><dt>Caffeine</dt><dd>180 mg</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="mark">
+    <span class="word" role="img" aria-label="Maxx"><span>MA</span><span class="slam l">X</span><span class="slam r">X</span></span>
+    <button type="button" class="stand" aria-label="Show the next flavor"><img src="img/podium/cans/fierce-punch.webp" alt="" width="400" height="941" loading="lazy" draggable="false"></button>
+    <span class="word" role="img" aria-label="Ego">EGO</span>
   </div>
 </footer>
 <noscript>Turn on JavaScript to flip through the flavors.</noscript>
-<script src="flavors.js?v=57"></script>
-<script src="hero.js?v=57"></script>
-<script src="fall.js?v=57"></script>
-<script src="page.js?v=57"></script>
-<script src="motion.js?v=57"></script>
+<script src="flavors.js?v=61"></script>
+<script src="hero.js?v=61"></script>
+<script src="fall.js?v=61"></script>
+<script src="page.js?v=61"></script>
+<script src="motion.js?v=61"></script>
+<script src="nav.js?v=61"></script>
 </body>
 </html>
