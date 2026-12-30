@@ -7,7 +7,7 @@ A plain website: HTML, CSS and JavaScript, no build step. Open `index.html` to v
 - `flavors.js`: names, colors and fruit for each flavor
 - `hero.js`: the flavor picker at the top
 - `page.js`: the flavor wall, can lineup and sign-up form
-- `img/`: cans and fruit (`img/hero/` holds the tilted cans in the picker)
+- `img/`: cans and fruit (`img/hero/` holds the cans in the picker, `img/drops/` the juice drops)
 
 ## Before launch
 
