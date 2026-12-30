@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#D5273A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=57">
 </head>
 <body id="top">
 <header class="bar">
@@ -19,8 +19,11 @@
 </header>
 <main>
 <section class="hero" id="hero" aria-label="Flavor picker">
-  <svg class="x wide" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1.4-20 98.6 120M98.6-20 1.4 120M101.4-20l97.2 140M198.6-20l-97.2 140"/></svg>
-  <svg class="x tall" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 1.4 120 98.6M-20 98.6 120 1.4M-20 101.4l140 97.2M-20 198.6l140-97.2"/></svg>
+  <div class="wash" aria-hidden="true"></div>
+  <svg class="x wide l" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1.4-20 98.6 120M98.6-20 1.4 120"/></svg>
+  <svg class="x wide r" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M101.4-20l97.2 140M198.6-20l-97.2 140"/></svg>
+  <svg class="x tall l" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 1.4 120 98.6M-20 98.6 120 1.4"/></svg>
+  <svg class="x tall r" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 101.4l140 97.2M-20 198.6l140-97.2"/></svg>
   <div class="words">
     <h1>Full of yourself.<span>In a good way.</span></h1>
     <div class="flavor" aria-live="polite"><h2></h2><p class="notes"></p></div>
@@ -43,23 +46,32 @@
 </section>
 
 <section class="story" id="story">
-  <img class="sky" src="img/sky/sky.webp" alt="" loading="lazy" width="2200" height="1467">
+  <img class="sky" src="img/sky/sky.webp" srcset="img/sky/sky-small.webp 1300w,img/sky/sky.webp 2200w" sizes="(max-width:820px) 430px,100vw" alt="" loading="lazy" width="2200" height="1467">
   <h2 class="huge">For anyone with something to do today.</h2>
   <div class="show-air" role="img" aria-label="All ten Maxx Ego cans bursting out of the clouds, each trailing smoke in its flavor’s color">
-    <picture><source media="(max-width:820px)" srcset="img/sky/smoke-tall.webp"><img class="smoke" src="img/sky/smoke-wide.webp" alt="" loading="lazy"></picture>
-    <img class="t0" src="img/hero/acai-berry.webp" alt="" style="--x:6.5;--y:76.1;--l:17;--a:-89deg;--X:11.9;--Y:59.5;--L:26;--A:-57deg" loading="lazy" width="1200" height="1200">
-    <img class="t0" src="img/hero/strawberry-cream.webp" alt="" style="--x:12.5;--y:50.8;--l:17;--a:-69deg;--X:13.3;--Y:39.6;--L:26;--A:-47deg" loading="lazy" width="1200" height="1200">
-    <img class="t0" src="img/hero/peach-mango.webp" alt="" style="--x:29.6;--y:27.6;--l:17;--a:-45deg;--X:28.4;--Y:22.2;--L:26;--A:-35deg" loading="lazy" width="1200" height="1200">
-    <img class="t0" src="img/hero/pineapple-blast.webp" alt="" style="--x:50.0;--y:19.1;--l:16;--a:-9deg;--X:50.0;--Y:13.6;--L:25;--A:-9deg" loading="lazy" width="1200" height="1200">
-    <img class="t0" src="img/hero/tropical-fruit-punch.webp" alt="" style="--x:70.4;--y:27.6;--l:17;--a:27deg;--X:71.6;--Y:22.2;--L:26;--A:17deg" loading="lazy" width="1200" height="1200">
-    <img class="t0" src="img/hero/maxxego-original.webp" alt="" style="--x:87.5;--y:50.8;--l:17;--a:51deg;--X:86.7;--Y:39.6;--L:26;--A:29deg" loading="lazy" width="1200" height="1200">
-    <img class="t0" src="img/hero/recovery.webp" alt="" style="--x:93.5;--y:76.1;--l:17;--a:71deg;--X:88.1;--Y:59.5;--L:26;--A:39deg" loading="lazy" width="1200" height="1200">
-    <img class="t1" src="img/hero/glacier-rush.webp" alt="" style="--x:32.0;--y:65.2;--l:22;--a:-48deg;--X:35.5;--Y:62.8;--L:33;--A:-30deg" loading="lazy" width="1200" height="1200">
-    <img class="t1" src="img/hero/midnight-rush.webp" alt="" style="--x:68.0;--y:65.2;--l:22;--a:30deg;--X:64.5;--Y:62.8;--L:33;--A:12deg" loading="lazy" width="1200" height="1200">
-    <img class="t2" src="img/hero/fierce-punch.webp" alt="" style="--x:50.0;--y:57.4;--l:31;--a:-9deg;--X:50.0;--Y:45.0;--L:42;--A:-9deg" loading="lazy" width="1200" height="1200">
+    <i class="jet" style="--d:0.31s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/acai-berry-tall.webp"><img class="trail" src="img/sky/trail/acai-berry-wide.webp" alt="" style="--x:11.06;--y:73.2;--w:46.11;--h:26.8;--X:16.0;--Y:61.64;--W:45.8;--H:38.36" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.2s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/strawberry-cream-tall.webp"><img class="trail" src="img/sky/trail/strawberry-cream-wide.webp" alt="" style="--x:16.44;--y:52.29;--w:39.56;--h:47.71;--X:16.1;--Y:42.79;--W:45.3;--H:57.21" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.09s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/peach-mango-tall.webp"><img class="trail" src="img/sky/trail/peach-mango-wide.webp" alt="" style="--x:31.33;--y:33.5;--w:25.39;--h:66.5;--X:29.7;--Y:27.14;--W:33.0;--H:72.86" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.13s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/tropical-fruit-punch-tall.webp"><img class="trail" src="img/sky/trail/tropical-fruit-punch-wide.webp" alt="" style="--x:42.5;--y:32.52;--w:26.44;--h:67.48;--X:37.2;--Y:26.57;--W:33.5;--H:73.43" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.24s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/maxxego-original-tall.webp"><img class="trail" src="img/sky/trail/maxxego-original-wide.webp" alt="" style="--x:43.22;--y:51.63;--w:40.56;--h:48.37;--X:39.9;--Y:43.64;--W:44.4;--H:56.36" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.35s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/recovery-tall.webp"><img class="trail" src="img/sky/trail/recovery-wide.webp" alt="" style="--x:43.89;--y:73.04;--w:44.78;--h:26.96;--X:38.6;--Y:62.43;--W:45.0;--H:37.57" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/pineapple-blast-tall.webp"><img class="trail" src="img/sky/trail/pineapple-blast-wide.webp" alt="" style="--x:42.83;--y:26.23;--w:14.17;--h:73.77;--X:39.9;--Y:19.0;--W:21.0;--H:81.0" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.5s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/glacier-rush-tall.webp"><img class="trail" src="img/sky/trail/glacier-rush-wide.webp" alt="" style="--x:34.33;--y:70.26;--w:22.83;--h:29.74;--X:34.3;--Y:68.5;--W:30.3;--H:31.5" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.56s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/midnight-rush-tall.webp"><img class="trail" src="img/sky/trail/midnight-rush-wide.webp" alt="" style="--x:41.67;--y:70.75;--w:24.06;--h:29.25;--X:36.8;--Y:69.79;--W:28.7;--H:30.21" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.74s"><picture><source media="(max-width:820px)" srcset="img/sky/trail/fierce-punch-tall.webp"><img class="trail" src="img/sky/trail/fierce-punch-wide.webp" alt="" style="--x:37.83;--y:70.1;--w:23.94;--h:29.9;--X:32.2;--Y:55.0;--W:37.2;--H:45.0" loading="lazy"></picture></i>
+    <i class="jet" style="--d:0.31s"><img class="flyer" src="img/sky/cans/acai-berry.webp" alt="" style="--x:6.5;--y:76.1;--l:17;--a:-89deg;--X:11.9;--Y:59.5;--L:26;--A:-57deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0.2s"><img class="flyer" src="img/sky/cans/strawberry-cream.webp" alt="" style="--x:12.5;--y:50.8;--l:17;--a:-69deg;--X:13.3;--Y:39.6;--L:26;--A:-47deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0.09s"><img class="flyer" src="img/sky/cans/peach-mango.webp" alt="" style="--x:29.6;--y:27.6;--l:17;--a:-45deg;--X:28.4;--Y:22.2;--L:26;--A:-35deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0.13s"><img class="flyer" src="img/sky/cans/tropical-fruit-punch.webp" alt="" style="--x:70.4;--y:27.6;--l:17;--a:27deg;--X:71.6;--Y:22.2;--L:26;--A:17deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0.24s"><img class="flyer" src="img/sky/cans/maxxego-original.webp" alt="" style="--x:87.5;--y:50.8;--l:17;--a:51deg;--X:86.7;--Y:39.6;--L:26;--A:29deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0.35s"><img class="flyer" src="img/sky/cans/recovery.webp" alt="" style="--x:93.5;--y:76.1;--l:17;--a:71deg;--X:88.1;--Y:59.5;--L:26;--A:39deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0s"><img class="flyer" src="img/sky/cans/pineapple-blast.webp" alt="" style="--x:50.0;--y:19.1;--l:16;--a:-9deg;--X:50.0;--Y:13.6;--L:25;--A:-9deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0.5s"><img class="flyer" src="img/sky/cans/glacier-rush.webp" alt="" style="--x:32.0;--y:65.2;--l:22;--a:-48deg;--X:35.5;--Y:62.8;--L:33;--A:-30deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0.56s"><img class="flyer" src="img/sky/cans/midnight-rush.webp" alt="" style="--x:68.0;--y:65.2;--l:22;--a:30deg;--X:64.5;--Y:62.8;--L:33;--A:12deg" loading="lazy" width="640" height="640"></i>
+    <i class="jet" style="--d:0.74s"><img class="flyer" src="img/hero/fierce-punch.webp" alt="" style="--x:50.0;--y:57.4;--l:31;--a:-9deg;--X:50.0;--Y:45.0;--L:42;--A:-9deg" loading="lazy" width="1200" height="1200"></i>
     <img class="mound" src="img/sky/burst.webp" alt="" loading="lazy">
   </div>
-  <img class="sky front" src="img/sky/clouds.webp" alt="" loading="lazy" width="2200" height="1467">
+  <img class="sky front" src="img/sky/clouds.webp" srcset="img/sky/clouds-small.webp 1300w,img/sky/clouds.webp 2200w" sizes="(max-width:820px) 430px,100vw" alt="" loading="lazy" width="2200" height="1467">
   <div class="say">
     <p>Maxx Ego is max plus ego. Confidence, in a can.</p>
     <p>You won’t find gym only, gamer only or kids only on it. If you have a shift, a speech, a game or a long drive ahead, it’s yours.</p>
@@ -116,16 +128,16 @@
   <div class="podium" role="img" aria-label="All ten Maxx Ego cans standing on a pink podium">
     <picture><source media="(max-width:820px)" srcset="img/podium/tall-2.webp"><img class="set" src="img/podium/wide.webp" alt="" loading="lazy"></picture>
     <picture><source media="(max-width:820px)" srcset="img/podium/tall-2-landed.webp"><img class="set landed" src="img/podium/wide-landed.webp" alt="" loading="lazy"></picture>
-    <img class="on" src="img/cans/maxxego-original.webp" alt="" style="--x:18.68;--y:8.48;--w:9.14;--X:6.61;--Y:32.8;--W:19.75;z-index:1" loading="lazy" width="680" height="1600">
-    <img class="on" src="img/cans/tropical-fruit-punch.webp" alt="" style="--x:72.18;--y:5.62;--w:9.14;--X:73.64;--Y:32.8;--W:19.75;z-index:2" loading="lazy" width="680" height="1600">
-    <img class="on" src="img/cans/peach-mango.webp" alt="" style="--x:1.93;--y:20.26;--w:9.14;--X:8.23;--Y:65.32;--W:19.75;z-index:3" loading="lazy" width="680" height="1600">
-    <img class="on" src="img/cans/midnight-rush.webp" alt="" style="--x:88.93;--y:16.82;--w:9.14;--X:72.02;--Y:65.32;--W:19.75;z-index:4" loading="lazy" width="680" height="1600">
-    <img class="on lands" src="img/cans/fierce-punch.webp" alt="" style="--x:41.12;--y:3.26;--w:9.14;--X:29.31;--Y:-0.45;--W:19.75;z-index:5" data-can="fierce-punch" loading="lazy" width="680" height="1600">
-    <img class="on lands" src="img/cans/pineapple-blast.webp" alt="" style="--x:49.74;--y:3.26;--w:9.14;--X:50.93;--Y:-0.45;--W:19.75;z-index:6" data-can="pineapple-blast" loading="lazy" width="680" height="1600">
-    <img class="on" src="img/cans/strawberry-cream.webp" alt="" style="--x:28.43;--y:20.77;--w:9.14;--X:50.66;--Y:65.97;--W:19.75;z-index:7" loading="lazy" width="680" height="1600">
-    <img class="on" src="img/cans/recovery.webp" alt="" style="--x:62.43;--y:25.36;--w:9.14;--X:29.58;--Y:65.97;--W:19.75;z-index:8" loading="lazy" width="680" height="1600">
-    <img class="on" src="img/cans/acai-berry.webp" alt="" style="--x:10.18;--y:33.25;--w:9.14;--X:29.04;--Y:32.8;--W:19.75;z-index:9" loading="lazy" width="680" height="1600">
-    <img class="on" src="img/cans/glacier-rush.webp" alt="" style="--x:80.68;--y:36.11;--w:9.14;--X:51.2;--Y:32.8;--W:19.75;z-index:10" loading="lazy" width="680" height="1600">
+    <img class="on" src="img/podium/cans/maxxego-original.webp" alt="" style="--x:18.68;--y:8.48;--w:9.14;--X:6.61;--Y:32.8;--W:19.75;z-index:1" loading="lazy" width="400" height="941">
+    <img class="on" src="img/podium/cans/tropical-fruit-punch.webp" alt="" style="--x:72.18;--y:5.62;--w:9.14;--X:73.64;--Y:32.8;--W:19.75;z-index:2" loading="lazy" width="400" height="941">
+    <img class="on" src="img/podium/cans/peach-mango.webp" alt="" style="--x:1.93;--y:20.26;--w:9.14;--X:8.23;--Y:65.32;--W:19.75;z-index:3" loading="lazy" width="400" height="941">
+    <img class="on" src="img/podium/cans/midnight-rush.webp" alt="" style="--x:88.93;--y:16.82;--w:9.14;--X:72.02;--Y:65.32;--W:19.75;z-index:4" loading="lazy" width="400" height="941">
+    <img class="on lands" src="img/podium/cans/fierce-punch.webp" alt="" style="--x:41.12;--y:3.26;--w:9.14;--X:29.31;--Y:-0.45;--W:19.75;z-index:5" data-can="fierce-punch" loading="lazy" width="400" height="941">
+    <img class="on lands" src="img/podium/cans/pineapple-blast.webp" alt="" style="--x:49.74;--y:3.26;--w:9.14;--X:50.93;--Y:-0.45;--W:19.75;z-index:6" data-can="pineapple-blast" loading="lazy" width="400" height="941">
+    <img class="on" src="img/podium/cans/strawberry-cream.webp" alt="" style="--x:28.43;--y:20.77;--w:9.14;--X:50.66;--Y:65.97;--W:19.75;z-index:7" loading="lazy" width="400" height="941">
+    <img class="on" src="img/podium/cans/recovery.webp" alt="" style="--x:62.43;--y:25.36;--w:9.14;--X:29.58;--Y:65.97;--W:19.75;z-index:8" loading="lazy" width="400" height="941">
+    <img class="on" src="img/podium/cans/acai-berry.webp" alt="" style="--x:10.18;--y:33.25;--w:9.14;--X:29.04;--Y:32.8;--W:19.75;z-index:9" loading="lazy" width="400" height="941">
+    <img class="on" src="img/podium/cans/glacier-rush.webp" alt="" style="--x:80.68;--y:36.11;--w:9.14;--X:51.2;--Y:32.8;--W:19.75;z-index:10" loading="lazy" width="400" height="941">
   </div>
 </section>
 </div>
@@ -141,7 +153,7 @@
 </main>
 
 <footer>
-  <p class="mark">MAXX EGO</p>
+  <p class="mark" role="img" aria-label="Maxx Ego"><span aria-hidden="true">MA</span><span class="slam l" aria-hidden="true">X</span><span class="slam r" aria-hidden="true">X</span><span aria-hidden="true"> EGO</span></p>
   <div class="cols">
     <nav aria-label="Footer"><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a><a href="#buy">Where to buy</a><a href="#news">Launch news</a></nav>
     <p>Instagram and TikTok<br><b>@MaxxEgoEnergy</b></p>
@@ -149,9 +161,10 @@
   </div>
 </footer>
 <noscript>Turn on JavaScript to flip through the flavors.</noscript>
-<script src="flavors.js?v=54"></script>
-<script src="hero.js?v=54"></script>
-<script src="fall.js?v=54"></script>
-<script src="page.js?v=54"></script>
+<script src="flavors.js?v=57"></script>
+<script src="hero.js?v=57"></script>
+<script src="fall.js?v=57"></script>
+<script src="page.js?v=57"></script>
+<script src="motion.js?v=57"></script>
 </body>
 </html>

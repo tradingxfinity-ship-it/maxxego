@@ -17,36 +17,52 @@ const fruitURL=k=>`img/fruit/${k.replace(/[~@*].*/,'')}.webp`,canURL=f=>`img/her
 const shelf=$('.shelf');
 FLAVORS.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.title=f.name;b.setAttribute('aria-label',f.name);b.innerHTML=`<img src="img/mini/${f.id}.webp" alt="" draggable="false"><span>${f.name}</span>`;b.style.cssText=`--tile:${f.bg};--on:${f.text}`;b.onclick=()=>show(i);shelf.append(b)});
 
+const wrap=(e,c)=>{const w=document.createElement('i');w.className=c;w.append(e);return w};
 function place(f){
-  const d=new Image();d.src=`img/drops/${f.id}.webp`;d.alt='';d.draggable=false;d.className='drops';d.style.cssText='--dx:0;--dy:0;--s:168;--r:0deg;--m:1;--b:0;--spin:0deg;--axis:1,0,0';$('.burst.back').append(d);
-  return [d].concat(f.fruit.split(' ').map((t,i)=>{
+  const d=new Image();d.src=`img/drops/${f.id}.webp`;d.alt='';d.draggable=false;d.className='drops';d.style.cssText='--dx:0;--dy:0;--s:168;--r:0deg;--m:1;--b:0;--spin:0deg;--axis:1,0,0';
+  return [[d,'back']].concat(f.fruit.split(' ').map((t,i)=>{
     // name, then optionally ~ to mirror, @turn and *size to adjust the spot
     const [,k,flip,turn,size]=t.match(/^([\w-]+)(~?)(?:@(-?\d+))?(?:\*([\d.]+))?$/),s=SPOTS[i],im=new Image();
     const slice=/^(bloodorange-\d|kiwi-1|lime-1|pineapple-2)$/.test(k);
     im.src=fruitURL(k);im.alt='';im.draggable=false;im.className=(i>3?'side ':'')+(slice?'slice':'');
     im.style.cssText=`--dx:${s[0]};--dy:${s[1]};--s:${s[2]*(size||1)};--r:${turn??s[3]}deg;--m:${flip?-1:1};--b:${s[5]};--spin:${slice?s[6]:0}deg;--axis:${s[7]};--rind:${RIND[k.split('-')[0]]||'transparent'}`;
-    $('.burst.'+s[4]).append(im);return im}));
+    return[im,s[4]]}));
 }
+let sweep=null,color='';
+function paintOver(next,first,dir){   // slide a panel of the new color across, then make it the background
+  if(sweep){sweep.cancel();sweep=null}
+  if(first||calm.matches){root.style.setProperty('--bg',color=next);return}
+  root.style.setProperty('--bg',color);color=next;const w=$('.wash');w.style.background=next;w.style.visibility='visible';
+  const a=sweep=w.animate([{transform:`translateX(${dir*112}%) skewX(-12deg)`},{transform:'translateX(0) skewX(-12deg)'}],{duration:520,easing:'cubic-bezier(.6,0,.2,1)'});
+  a.onfinish=()=>{root.style.setProperty('--bg',next);w.style.visibility='hidden';sweep=null}}
+function slam(big){
+  document.querySelectorAll('.hero .x').forEach(e=>{const s=e.classList.contains('l')?-1:1;
+    e.animate(big?[{transform:`translateX(${s*105}%)`,easing:'cubic-bezier(.6,0,1,.7)'},{transform:'none',offset:.5,easing:'ease-out'},{transform:`translateX(${s*2.2}%)`,offset:.68,easing:'ease-in'},{transform:'none'}]
+      :[{transform:'none',easing:'ease-out'},{transform:`translateX(${s*5}%)`,offset:.4,easing:'ease-in'},{transform:'none'}],{duration:big?800:520})})}
 async function show(i,dir){
   i=(i+FLAVORS.length)%FLAVORS.length;if(i===at)return;
   const f=FLAVORS[i],first=at<0,me=++busy;dir=dir||(i>at?1:-1);at=i;
   [...shelf.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
   const can=new Image();can.src=canURL(f);can.alt=`${f.name} can`;can.draggable=false;
-  try{await can.decode()}catch{}
+  const parts=place(f),first3=[can,...parts.map(p=>p[0])].map(e=>e.decode().catch(()=>{}));
+  await first3[0];await Promise.race([Promise.all(first3),new Promise(r=>setTimeout(r,400))]);   // unpack the pictures before anything moves
   if(me!==busy)return;
-  const oldCans=document.querySelectorAll('.stage img'),oldFruit=document.querySelectorAll('.burst img');
+  const oldCans=document.querySelectorAll('.spin'),oldFruit=document.querySelectorAll('.bit');
   root.classList.toggle('ready',!first);   // colors fade only when flipping, not on arrival
-  root.style.setProperty('--bg',f.bg);root.style.setProperty('--text',f.text);$('meta[name=theme-color]').content=f.bg;
+  paintOver(f.bg,first,dir);root.style.setProperty('--text',f.text);$('meta[name=theme-color]').content=f.bg;
   $('h2').textContent=f.name;$('.notes').textContent=(f.kind?'Limited edition. ':'')+f.notes;
-  $('.stage').append(can);const fruit=place(f);
+  const body=wrap(can,'spin');$('.stage').append(body);const fruit=parts.map(([e,side])=>{const w=wrap(e,'bit');$('.burst.'+side).append(w);return w});
   if(!first||from()>=0)history.replaceState(null,'','#'+f.id);
-  if(calm.matches||first){oldCans.forEach(e=>e.remove());oldFruit.forEach(e=>e.remove())}
+  if(calm.matches){oldCans.forEach(e=>e.remove());oldFruit.forEach(e=>e.remove())}
   else{
-    // The old can slides out, the new one lands, and its fruit bursts out from behind it.
-    oldCans.forEach(e=>e.animate([{transform:'none',opacity:1},{transform:`translateY(${-dir*135}%) rotate(${-dir*10}deg)`,opacity:1}],{duration:380,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}).onfinish=()=>e.remove());
-    oldFruit.forEach(e=>e.animate([{opacity:1},{opacity:0,scale:.6}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=()=>e.remove());
-    can.animate([{transform:`translateY(${dir*135}%) rotate(${dir*10}deg)`},{transform:'none'}],{duration:560,easing:'cubic-bezier(.2,1.1,.4,1)'});
-    fruit.forEach((e,j)=>e.animate([{transform:'translate(0,0) rotate(-120deg) scale(.15)',opacity:0},{opacity:1,offset:.2},{}],{duration:640,delay:150+j*14,easing:'cubic-bezier(.15,1.2,.35,1)',fill:'backwards'}));
+    // The X's slam together, the old can spins away, the new one spins in and its fruit bursts out from behind it.
+    const wait=first?300:0;
+    slam(first);
+    oldCans.forEach(e=>e.animate([{transform:'none'},{transform:`translateY(${-dir*140}%) rotate(${-dir*150}deg) scale(.8)`}],{duration:400,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}).onfinish=()=>e.remove());
+    oldFruit.forEach(e=>e.animate([{transform:'none',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'}).onfinish=()=>e.remove());
+    body.animate([{transform:`translateY(${dir*130}%) rotate(${dir*330}deg) scale(.55)`},{transform:'none'}],{duration:900,delay:wait,easing:'cubic-bezier(.16,1.12,.3,1)',fill:'backwards'});
+    fruit.forEach((e,j)=>e.animate([{transform:`rotate(${dir*-70}deg) scale(.05)`,opacity:0},{opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:800,delay:wait+240+j*22,easing:'cubic-bezier(.15,1.3,.35,1)',fill:'backwards'}));
+    $('.flavor').animate([{transform:`translateX(${dir*36}px)`,opacity:0},{transform:'none',opacity:1}],{duration:420,delay:wait+120,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'});
   }
   [1,-1].forEach(d=>{const g=FLAVORS[(i+d+FLAVORS.length)%FLAVORS.length];new Image().src=canURL(g);new Image().src=`img/drops/${g.id}.webp`;g.fruit.split(' ').forEach(k=>new Image().src=fruitURL(k))});
 }

@@ -7,8 +7,9 @@ A plain website: HTML, CSS and JavaScript, no build step. Open `index.html` to v
 - `flavors.js`: names, colors and fruit for each flavor
 - `hero.js`: the flavor picker at the top
 - `page.js`: the flavor wall, menu and sign-up form
-- `fall.js`: the two cans that turn, drop as you scroll and land on the podium
-- `img/`: cans and fruit (`img/hero/` holds the cans in the picker, `img/drops/` the juice drops, `img/sky/` the air show, `img/podium/` the pink podium, `img/turn/` the 36 steps of each falling can)
+- `fall.js`: the two cans that turn, drop as you scroll and land on the podium, with a bounce and swinging signs
+- `motion.js`: the sky launch and the X slam in the footer (both start when they come into view)
+- `img/`: cans and fruit (`img/hero/` holds the cans in the picker, `img/drops/` the juice drops, `img/sky/` the air show with one smoke trail per can, `img/podium/` the pink podium, `img/turn/` the 36 steps of each falling can, with a smaller set for phones)
 
 ## Before launch
 
