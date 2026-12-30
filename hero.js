@@ -13,14 +13,22 @@ const SPOTS=[
 // Flat slices get an edge in the color of their rind and spin in space.
 const RIND={bloodorange:'#C9630F',kiwi:'#5E4A20',lime:'#5F8F1A',pineapple:'#D9921B'};
 let at=-1,busy=0;
-const fruitURL=k=>`img/fruit/${k.replace(/[~@*].*/,'')}.webp`,canURL=f=>`img/hero/${f.id}.webp`;
+// Phones get smaller pictures: iPhones paint a picture as a blank white box when they run short of memory.
+const phone=matchMedia('(max-width:820px)'),narrow=matchMedia('(max-width:560px)'),size=()=>phone.matches?'small/':'';
+const fruitURL=k=>`img/fruit/${size()}${k.replace(/[~@*].*/,'')}.webp`,canURL=f=>`img/hero/${size()}${f.id}.webp`,dropsURL=f=>`img/drops/${size()}${f.id}.webp`;
+const pieces=f=>f.fruit.split(' ').slice(0,narrow.matches?4:9);   // narrow screens have no room for the outer three
+// Every picture has a see-through corner. If the corner is solid, or there is no picture at all, it came out blank: get it again, and leave it out if that fails too.
+const dot=document.createElement('canvas');dot.width=dot.height=1;const peek=dot.getContext('2d',{willReadFrequently:true});
+const sound=im=>{if(!im.naturalWidth)return false;try{peek.clearRect(0,0,1,1);peek.drawImage(im,0,0,2,2,0,0,1,1);return peek.getImageData(0,0,1,1).data[3]<200}catch{return true}};
+async function unpack(im){const src=im.src;for(let n=0;n<3;n++){if(n)im.src=src+'?again='+n;await im.decode().catch(()=>{});if(sound(im)){im.style.visibility='';return}im.style.visibility='hidden'}}
+async function unpackAll(list){if(!phone.matches)return Promise.all(list.map(unpack));for(const im of list)await unpack(im)}   // phones: one at a time
 const shelf=$('.shelf');
 FLAVORS.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.title=f.name;b.setAttribute('aria-label',f.name);b.innerHTML=`<img src="img/mini/${f.id}.webp" alt="" draggable="false"><span>${f.name}</span>`;b.style.cssText=`--tile:${f.bg};--on:${f.text}`;b.onclick=()=>show(i);shelf.append(b)});
 
 const wrap=(e,c)=>{const w=document.createElement('i');w.className=c;w.append(e);return w};
 function place(f){
-  const d=new Image();d.src=`img/drops/${f.id}.webp`;d.alt='';d.draggable=false;d.className='drops';d.style.cssText='--dx:0;--dy:0;--s:168;--r:0deg;--m:1;--b:0;--spin:0deg;--axis:1,0,0';
-  return [[d,'back']].concat(f.fruit.split(' ').map((t,i)=>{
+  const d=new Image();d.src=dropsURL(f);d.alt='';d.draggable=false;d.className='drops';d.style.cssText='--dx:0;--dy:0;--s:168;--r:0deg;--m:1;--b:0;--spin:0deg;--axis:1,0,0';
+  return [[d,'back']].concat(pieces(f).map((t,i)=>{
     // name, then optionally ~ to mirror, @turn and *size to adjust the spot
     const [,k,flip,turn,size]=t.match(/^([\w-]+)(~?)(?:@(-?\d+))?(?:\*([\d.]+))?$/),s=SPOTS[i],im=new Image();
     const slice=/^(bloodorange-\d|kiwi-1|lime-1|pineapple-2)$/.test(k);
@@ -55,8 +63,8 @@ async function show(i,dir,auto){
   const f=FLAVORS[i],first=at<0,me=++busy;dir=dir||(i>at?1:-1);at=i;
   [...shelf.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
   const can=new Image();can.src=canURL(f);can.alt=`${f.name} can`;can.draggable=false;
-  const parts=place(f),first3=[can,...parts.map(p=>p[0])].map(e=>e.decode().catch(()=>{}));
-  await first3[0];await Promise.race([Promise.all(first3),new Promise(r=>setTimeout(r,400))]);   // unpack the pictures before anything moves
+  const parts=place(f);await unpack(can);if(me!==busy)return;
+  await Promise.race([unpackAll(parts.map(p=>p[0])),new Promise(r=>setTimeout(r,400))]);   // unpack the pictures before anything moves
   if(me!==busy)return;
   const oldCans=document.querySelectorAll('.spin'),oldFruit=document.querySelectorAll('.bit');
   root.classList.toggle('ready',!first);   // colors fade only when flipping, not on arrival
@@ -69,13 +77,15 @@ async function show(i,dir,auto){
     // The X's slam together, the old can spins away, the new one spins in and its fruit bursts out from behind it.
     const wait=first?300:0;
     slam(first);
-    oldCans.forEach(e=>e.animate([{transform:'none'},{transform:`translateY(${-dir*140}%) rotate(${-dir*150}deg) scale(.8)`}],{duration:400,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}).onfinish=()=>e.remove());
-    oldFruit.forEach(e=>e.animate([{transform:'none',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'}).onfinish=()=>e.remove());
+    oldCans.forEach(e=>e.animate([{transform:'none'},{transform:`translateY(${-dir*140}%) rotate(${-dir*150}deg) scale(.8)`}],{duration:400,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}));
+    oldFruit.forEach(e=>e.animate([{transform:'none',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'}));
+    // cleared by a timer: Safari can hold back the "finished" signal, and the old pictures would pile up in memory
+    setTimeout(()=>[...oldCans,...oldFruit].forEach(e=>e.remove()),440);
     body.animate([{transform:`translateY(${dir*130}%) rotate(${dir*330}deg) scale(.55)`},{transform:'none'}],{duration:900,delay:wait,easing:'cubic-bezier(.16,1.12,.3,1)',fill:'backwards'});
     fruit.forEach((e,j)=>e.animate([{transform:`rotate(${dir*-70}deg) scale(.05)`,opacity:0},{opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:800,delay:wait+240+j*22,easing:'cubic-bezier(.15,1.3,.35,1)',fill:'backwards'}));
     $('.flavor').animate([{transform:`translateX(${dir*36}px)`,opacity:0},{transform:'none',opacity:1}],{duration:420,delay:wait+120,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'});
   }
-  [1,-1].forEach(d=>{const g=FLAVORS[(i+d+FLAVORS.length)%FLAVORS.length];new Image().src=canURL(g);new Image().src=`img/drops/${g.id}.webp`;g.fruit.split(' ').forEach(k=>new Image().src=fruitURL(k))});
+  [1,-1].forEach(d=>{const g=FLAVORS[(i+d+FLAVORS.length)%FLAVORS.length];new Image().src=canURL(g);new Image().src=dropsURL(g);pieces(g).forEach(k=>new Image().src=fruitURL(k))});
 }
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(at+ +b.dataset.step,+b.dataset.step));
 addEventListener('keydown',e=>{if(scrollY>innerHeight*.6||e.target.matches('input'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();show(at+d,d)}});

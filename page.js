@@ -7,11 +7,11 @@ window.goToFlavor=(i,done=()=>{})=>{
   scrollTo({top:0,behavior:'smooth'});const t=Date.now(),look=()=>{if(scrollY<innerHeight*.3||Date.now()-t>1600){showFlavor(i);done()}else setTimeout(look,60)};look()};
 FLAVORS.forEach((f,i)=>{
   const b=document.createElement('button');b.type='button';b.style.cssText=`--tile:${f.bg};--on:${f.text}`;
-  b.innerHTML=`<span class="name">${f.name}</span><span class="note">${f.notes}</span>${f.kind?'<span class="note">Limited edition</span>':''}<img class="star" src="img/fruit/${f.star}.webp" alt="" loading="lazy" draggable="false"><img class="can-pic" src="img/cans/${f.id}.webp" alt="" loading="lazy" draggable="false">`;
+  b.innerHTML=`<span class="name">${f.name}</span><span class="note">${f.notes}</span>${f.kind?'<span class="note">Limited edition</span>':''}<img class="star" src="img/fruit/${f.star}.webp" srcset="img/fruit/small/${f.star}.webp 440w,img/fruit/${f.star}.webp 800w" sizes="(max-width:820px) 140px,100vw" alt="" loading="lazy" draggable="false"><img class="can-pic" src="img/cans/${f.id}.webp" srcset="img/cans/small/${f.id}.webp 442w,img/cans/${f.id}.webp 680w" sizes="(max-width:820px) 140px,100vw" alt="" loading="lazy" draggable="false">`;
   // Two more pieces of fruit pop out. They load the first time a card is touched, so they cost nothing until then.
   let pops;const lit=async on=>{
     if(!on||calm){b.classList.remove('lit');b.on=false;return}
-    b.on=true;pops=pops||Promise.all(f.fruit.split(' ').map(k=>k.replace(/[~@*].*/,'')).filter((k,j,a)=>k!==f.star&&a.indexOf(k)===j).slice(0,2).map(k=>{const im=new Image();im.src=`img/fruit/${k}.webp`;im.alt='';im.className='pop';im.draggable=false;b.append(im);return im.decode().catch(()=>{})}));
+    b.on=true;pops=pops||Promise.all(f.fruit.split(' ').map(k=>k.replace(/[~@*].*/,'')).filter((k,j,a)=>k!==f.star&&a.indexOf(k)===j).slice(0,2).map(k=>{const im=new Image();im.src=`img/fruit/${innerWidth<=820?'small/':''}${k}.webp`;im.alt='';im.className='pop';im.draggable=false;b.append(im);return im.decode().catch(()=>{})}));
     await pops;requestAnimationFrame(()=>b.on&&b.classList.add('lit'))};
   b.addEventListener('pointerenter',()=>lit(true));b.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&lit(false));b.addEventListener('focus',()=>b.matches(':focus-visible')&&lit(true));b.addEventListener('blur',()=>lit(false));
   b.onclick=()=>{const up=()=>goToFlavor(i,()=>lit(false));calm||matchMedia('(hover:hover)').matches?up():(lit(true),setTimeout(up,420))};

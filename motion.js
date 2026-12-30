@@ -4,7 +4,9 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserve
 document.documentElement.classList.add('moving');
 const once=(el,opt,fn)=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();fn()}},opt).observe(el);
 const story=document.querySelector('.story'),show=story.querySelector('.show-air');let ready;
-once(story,{rootMargin:'120% 0px'},()=>{ready=Promise.all([...story.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}))});
+once(story,{rootMargin:'120% 0px'},()=>{const all=[...story.querySelectorAll('img')];all.forEach(i=>i.loading='eager');
+  // phones unpack them one at a time, which needs far less memory
+  ready=innerWidth>820?Promise.all(all.map(i=>i.decode().catch(()=>{}))):all.reduce((p,i)=>p.then(()=>i.decode().catch(()=>{})),Promise.resolve())});
 once(show,{threshold:.3},async()=>{await Promise.race([ready,new Promise(r=>setTimeout(r,1500))]);show.classList.add('fly')});
 story.classList.add('away');new IntersectionObserver(e=>story.classList.toggle('away',!e.at(-1).isIntersecting)).observe(story);
 const mark=document.querySelector('.mark');
