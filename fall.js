@@ -51,7 +51,7 @@ function load(){const mine=++run;   // unpack the pictures in the background, a 
   const next=async()=>{const j=mine===run&&jobs.shift();if(!j)return;const[c,i]=j;
     // the first picture is shown standing still, so phones get that one at full size
     try{if(c.pics[i])return next();
-      const file=c.files[i]||await(await fetch(`img/turn/${small&&i?'small/':''}${c.id}-${String(i).padStart(2,'0')}.webp`)).blob(),p=await createImageBitmap(file);
+      const file=c.files[i]||await(await fetch(`img/turn/${small&&i?'small/':''}${c.id}-${String(i).padStart(2,'0')}.webp?can=2`)).blob(),p=await createImageBitmap(file);
       if(mine!==run){p.close();return}
       if(small)c.files[i]=file;c.pics[i]=p;c.got++;
       if(!ticking&&i===Math.round(clamp((now-c.k*.09)/.91)*(N-1))){c.last=-1;paint()}}catch{}
