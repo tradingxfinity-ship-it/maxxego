@@ -42,8 +42,16 @@ function slam(big){
   document.querySelectorAll('.hero .x').forEach(e=>{const s=e.classList.contains('l')?-1:1;
     e.animate(big?[{transform:`translateX(${s*105}%)`,easing:'cubic-bezier(.6,0,1,.7)'},{transform:'none',offset:.5,easing:'ease-out'},{transform:`translateX(${s*2.2}%)`,offset:.68,easing:'ease-in'},{transform:'none'}]
       :[{transform:'none',easing:'ease-out'},{transform:`translateX(${s*5}%)`,offset:.4,easing:'ease-in'},{transform:'none'}],{duration:big?800:520})})}
-async function show(i,dir){
-  i=(i+FLAVORS.length)%FLAVORS.length;if(i===at)return;
+// The hero moves on by itself. It waits while it is off screen, in a hidden tab, or while someone is choosing a flavor.
+const EVERY=7000,mouse=matchMedia('(hover:hover)');let clock,seen=true,moved=-1e5;
+addEventListener('pointermove',e=>moved=e.timeStamp,{passive:true});   // a mouse that is just resting there doesn't hold it
+const held=()=>document.hidden||!seen||$('.tray.down,.menu-on,.hero :focus-visible,.shelf :focus-visible')||(mouse.matches&&performance.now()-moved<4000&&$('.arrows:hover,.shelf:hover'));
+function wind(){clearTimeout(clock);if(!calm.matches)clock=setTimeout(()=>held()?wind():show(at+1,1,true),EVERY)}
+new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;wind()},{threshold:.5}).observe($('#hero'));
+document.addEventListener('visibilitychange',wind);calm.addEventListener('change',wind);
+async function show(i,dir,auto){
+  i=(i+FLAVORS.length)%FLAVORS.length;wind();if(i===at)return;
+  $('.flavor').setAttribute('aria-live',auto?'off':'polite');   // screen readers only hear the changes someone asked for
   const f=FLAVORS[i],first=at<0,me=++busy;dir=dir||(i>at?1:-1);at=i;
   [...shelf.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
   const can=new Image();can.src=canURL(f);can.alt=`${f.name} can`;can.draggable=false;
@@ -55,7 +63,7 @@ async function show(i,dir){
   paintOver(f.bg,first,dir);root.style.setProperty('--text',f.text);$('meta[name=theme-color]').content=f.bg;window.flavorNow=i;dispatchEvent(new CustomEvent('flavor',{detail:i}));
   $('.flavor h2').textContent=f.name;$('.notes').textContent=(f.kind?'Limited edition. ':'')+f.notes;
   const body=wrap(can,'spin');$('.stage').append(body);const fruit=parts.map(([e,side])=>{const w=wrap(e,'bit');$('.burst.'+side).append(w);return w});
-  if(!first||from()>=0)history.replaceState(null,'','#'+f.id);
+  if(!auto&&(!first||from()>=0))history.replaceState(null,'','#'+f.id);
   if(calm.matches){oldCans.forEach(e=>e.remove());oldFruit.forEach(e=>e.remove())}
   else{
     // The X's slam together, the old can spins away, the new one spins in and its fruit bursts out from behind it.
