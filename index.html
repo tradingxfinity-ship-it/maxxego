@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#D5273A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="style.css?v=79">
+<link rel="stylesheet" href="style.css?v=80">
 </head>
 <body id="top">
 <header class="bar" data-tone="hero">
@@ -18,12 +18,13 @@
     <button type="button" class="link" data-for="flavors" aria-expanded="false" aria-controls="tray"><span>Flavors</span></button>
     <a class="link" data-for="story" href="#story"><span>Our story</span></a>
     <a class="link" data-for="inside" href="#inside"><span>What’s inside</span></a>
+    <a class="link" data-for="ambassadors" href="#ambassadors"><span>Ambassadors</span></a>
   </nav>
   <a class="buy" href="#buy"><img class="now" src="img/mini/fierce-punch.webp?can=2" alt="" width="85" height="230"><span>Where to buy</span></a>
   <button type="button" class="open" aria-expanded="false" aria-controls="sheet"><span>Menu</span><i aria-hidden="true"></i></button>
   <div class="tray picks" id="tray"></div>
   <div class="sheet" id="sheet">
-    <nav aria-label="Menu"><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a><a href="#buy">Where to buy</a></nav>
+    <nav aria-label="Menu"><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a><a href="#buy">Where to buy</a><a href="#ambassadors">Ambassadors</a></nav>
     <div class="picks"></div>
   </div>
 </header>
@@ -153,6 +154,38 @@
 </section>
 </div>
 
+<section class="club" id="ambassadors">
+  <div class="call">
+    <h2 class="big"><span>Put your ego</span> <span>on TikTok.</span></h2>
+    <p>Apply to be a Maxx Ego ambassador. Pick your flavor, make TikToks, show off.</p>
+  </div>
+  <!-- A pretend TikTok feed. The handle and flavor from the form show up on it (club.js). -->
+  <div class="feed" aria-hidden="true">
+    <div class="phone">
+      <i class="slab a"></i><i class="slab b"></i>
+      <div class="screen"></div>
+      <p class="tabs"><span>Following</span><span>For You</span></p>
+      <div class="cast"></div>
+      <div class="rail">
+        <button type="button" class="like" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.6 2 12.4 2 8.3A5.3 5.3 0 0 1 12 5.8a5.3 5.3 0 0 1 10 2.5c0 4.1-3 7.3-10 12.7z"/></svg></button>
+        <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 4.4 4.3 8 9.6 8.1V22c5.7-2.6 10.4-6.3 10.4-10.9C22 6.6 17.5 3 12 3z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M13.5 4 22 11.5 13.5 19v-4.5C8 14.5 4.5 16 2 20c.5-6.5 4.5-11 11.5-11.5z"/></svg>
+      </div>
+      <div class="post"><b class="who">@yourhandle</b><span class="tag"></span></div>
+      <i class="time"><i></i></i>
+    </div>
+  </div>
+  <form class="join" novalidate>
+    <div class="ask"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="ask at-sign"><label for="c-tok">TikTok handle</label><input id="c-tok" name="tiktok" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="yourhandle" required></div>
+    <div class="ask full"><label for="c-mail">Email</label><input id="c-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+    <fieldset class="full"><legend>Your flavor: <b class="mine">pick one</b></legend><div class="cans"></div></fieldset>
+    <label class="adult"><input type="checkbox" name="adult" required><span>I’m 18 or older</span></label>
+    <button type="submit" class="send"><span>Apply now</span></button>
+    <p class="reply full" role="status"></p>
+  </form>
+</section>
+
 <section class="news" id="news">
   <h2 class="huge"><span>Be first in line.</span> <span>You would be.</span></h2>
   <form novalidate>
@@ -165,7 +198,7 @@
 
 <footer>
   <div class="cols">
-    <nav aria-label="Footer"><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a><a href="#buy">Where to buy</a><a href="#news">Launch news</a></nav>
+    <nav aria-label="Footer"><a href="#flavors">Flavors</a><a href="#story">Our story</a><a href="#inside">What’s inside</a><a href="#buy">Where to buy</a><a href="#ambassadors">Ambassadors</a><a href="#news">Launch news</a></nav>
     <div class="follow">
       <!-- PLACEHOLDER: turn these into links once the accounts are confirmed -->
       <p class="at">@MaxxEgoEnergy</p>
@@ -193,11 +226,12 @@
   </div>
 </footer>
 <noscript>Turn on JavaScript to flip through the flavors.</noscript>
-<script src="flavors.js?v=79"></script>
-<script src="hero.js?v=79"></script>
-<script src="fall.js?v=79"></script>
-<script src="page.js?v=79"></script>
-<script src="motion.js?v=79"></script>
-<script src="nav.js?v=79"></script>
+<script src="flavors.js?v=80"></script>
+<script src="hero.js?v=80"></script>
+<script src="fall.js?v=80"></script>
+<script src="page.js?v=80"></script>
+<script src="motion.js?v=80"></script>
+<script src="club.js?v=80"></script>
+<script src="nav.js?v=80"></script>
 </body>
 </html>

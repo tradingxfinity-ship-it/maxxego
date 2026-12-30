@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),bar=$('.bar'),tray=$('.tray'),fl=$('.link[data-for=flavors]'),open=$('.open'),sheet=$('.sheet'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // The bar takes the color of the section right below it, and marks where you are.
-const TONES=[['.hero','hero'],['.shelf','white'],['.lineup','white','flavors'],['.story','sky','story'],['.can','lime'],['.inside','ink','inside'],['.shop','pink'],['.news','red'],['footer','ink']];
+const TONES=[['.hero','hero'],['.shelf','white'],['.lineup','white','flavors'],['.story','sky','story'],['.can','lime'],['.inside','ink','inside'],['.shop','pink'],['.club','yellow','ambassadors'],['.news','red'],['footer','ink']];
 let watch;
 function look(){
   if(watch)watch.disconnect();const line=bar.offsetHeight+1;
