@@ -1,4 +1,4 @@
-// The two cans in "Big ego. Short list." turn, drop as you scroll and land on the podium in "Where to buy".
+// The two cans in "Big energy. Short list." turn, drop as you scroll and land on the podium in "Where to buy".
 // Each can is 36 rendered pictures of one full turn (img/turn/<flavor>-00…35.webp); the scroll position picks the picture.
 (()=>{
 const box=document.querySelector('.fall'),bar=document.querySelector('.bar'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=36,small=innerWidth<=820,CW=small?320:480,CH=Math.round(CW*1000/480);   // phones draw smaller pictures, which look the same there and use half the memory

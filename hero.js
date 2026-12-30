@@ -36,7 +36,7 @@ function place(f){
     // name, then optionally ~ to mirror, @turn and *size to adjust the spot
     const [,k,flip,turn,size]=t.match(/^([\w-]+)(~?)(?:@(-?\d+))?(?:\*([\d.]+))?$/),s=SPOTS[i],im=new Image();
     const slice=/^(bloodorange-\d|kiwi-1|lime-1|pineapple-2)$/.test(k);
-    im.src=fruitURL(f,k,i);im.alt='';im.draggable=false;im.className=(i>3?'side ':'')+(slice?'slice':'');
+    im.src=fruitURL(f,k,i);im.alt='';im.draggable=false;im.className=(i>3?'side ':'')+(i===5?'far ':'')+(slice?'slice':'');
     im.style.cssText=`--dx:${s[0]};--dy:${s[1]};--s:${s[2]*(size||1)+(phone.matches?2*PAD:0)};--r:${turn??s[3]}deg;--m:${flip?-1:1};--spin:${slice?s[6]:0}deg;--axis:${s[7]};`;if(!phone.matches)im.style.filter=look(k,s,slice,'var(--u)');
     return[im,s[4]]}));
 }
@@ -72,7 +72,7 @@ async function show(i,dir,auto){
   if(me!==busy)return;
   const oldCans=document.querySelectorAll('.spin'),oldFruit=document.querySelectorAll('.bit');
   root.classList.toggle('ready',!first);   // colors fade only when flipping, not on arrival
-  paintOver(f.bg,first,dir);root.style.setProperty('--text',f.text);$('meta[name=theme-color]').content=f.bg;window.flavorNow=i;dispatchEvent(new CustomEvent('flavor',{detail:i}));
+  paintOver(f.bg,first,dir);root.style.setProperty('--text',f.text);root.style.setProperty('--pick',f.bg);$('meta[name=theme-color]').content=f.bg;window.flavorNow=i;dispatchEvent(new CustomEvent('flavor',{detail:i}));
   $('.flavor h2').textContent=f.name;$('.notes').textContent=(f.kind?'Limited edition. ':'')+f.notes;
   const body=wrap(can,'spin');$('.stage').append(body);const fruit=parts.map(([e,side])=>{const w=wrap(e,'bit');$('.burst.'+side).append(w);return w});
   if(!auto&&(!first||from()>=0))history.replaceState(null,'','#'+f.id);
