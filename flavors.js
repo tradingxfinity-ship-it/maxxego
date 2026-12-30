@@ -1,5 +1,5 @@
 // Everything that changes with the flavor lives here.
-// bg = page color (the big X is a lighter tint of it), text = words on top, star = the one fruit on the flavor wall
+// bg = page color (the big X's are a lighter tint of it), text = words on top, star = the one fruit on the flavor wall
 // fruit = cut-outs in img/fruit, in the order of SPOTS in hero.js: behind left, behind right, front low, front left, far right, far left, close to the camera.
 //         name, then optionally ~ to mirror it, @degrees to turn it, *number to resize it.
 const FLAVORS=[
