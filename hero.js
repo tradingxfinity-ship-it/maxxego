@@ -1,18 +1,17 @@
 (()=>{
 const $=s=>document.querySelector(s),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)');
-// Where fruit sits around the can: x, y and size in % of the can's height, tilt, layer. Two large above, two large below, two small at the sides.
-const SPOTS=[[-31,-29,29,-14,'back'],[31,-31,27,16,'back'],[-32,29,28,12,'front'],[32,27,30,-14,'front'],[-54,0,14,-20,'back'],[54,-3,14,24,'back']];
-// Mixes the fruit so each kind lands on both sides of the can
-const MIX=[0,1,1,0,1,0],MIX3=[0,1,2,0,1,2];
+// Where fruit sits around the can: x, y and size in % of the can's height, tilt, layer. Same order as the fruit lists in flavors.js.
+const SPOTS=[[-31,-24,42,-8,'back'],[35,-25,34,8,'back'],[-38,30,35,-4,'front'],[33,30,36,6,'front'],[-61,4,17,-10,'back'],[57,4,15,10,'back']];
 let at=-1,busy=0;
-const fruitURL=(k,n)=>`img/fruit/${k}-${CUTS[k][n%CUTS[k].length]}.webp`,canURL=f=>`img/cans/${f.id}.webp`;
+const fruitURL=k=>`img/fruit/${k.replace('~','')}.webp`,canURL=f=>`img/hero/${f.id}.webp`;
 const shelf=$('.shelf');
 FLAVORS.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.title=f.name;b.setAttribute('aria-label',f.name);b.innerHTML=`<img src="img/mini/${f.id}.webp" alt="" draggable="false"><span>${f.name}</span>`;b.style.cssText=`--tile:${f.bg};--on:${f.text}`;b.onclick=()=>show(i);shelf.append(b)});
 
 function place(f){
-  const n={};
-  return SPOTS.map((s,i)=>{const k=f.fruit[(f.fruit.length>2?MIX3:MIX)[i]];n[k]=(n[k]??-1)+1;const im=new Image();im.src=fruitURL(k,n[k]);im.alt='';im.draggable=false;if(i>3)im.className='side';
-    im.style.cssText=`--dx:${s[0]};--dy:${s[1]};--s:${s[2]};--r:${s[3]}deg`;$('.burst.'+s[4]).append(im);return im});
+  return f.fruit.split(' ').map((k,i)=>{const s=SPOTS[i],m=k.endsWith('~'),im=new Image();im.src=fruitURL(k);im.alt='';im.draggable=false;
+    // tall fruit such as a whole pineapple gets extra room
+    const s2=/^pineapple-[14]|^whitegrape|^vanilla/.test(k)?s[2]*1.4:s[2];
+    im.className=i>3?'side':'';im.style.cssText=`--dx:${s[0]};--dy:${s[1]};--s:${s2};--r:${s[3]}deg;--m:${m?-1:1}`;$('.burst.'+s[4]).append(im);return im});
 }
 async function show(i,dir){
   i=(i+FLAVORS.length)%FLAVORS.length;if(i===at)return;
@@ -35,7 +34,7 @@ async function show(i,dir){
     can.animate([{transform:`translateY(${dir*135}%) rotate(${dir*10}deg)`},{transform:'none'}],{duration:560,easing:'cubic-bezier(.2,1.1,.4,1)'});
     fruit.forEach((e,j)=>e.animate([{transform:'translate(0,0) rotate(-120deg) scale(.15)',opacity:0},{opacity:1,offset:.2},{}],{duration:640,delay:150+j*14,easing:'cubic-bezier(.15,1.2,.35,1)',fill:'backwards'}));
   }
-  [1,-1].forEach(d=>{const g=FLAVORS[(i+d+FLAVORS.length)%FLAVORS.length];new Image().src=canURL(g);g.fruit.forEach(k=>{for(let n=0;n<CUTS[k].length;n++)new Image().src=fruitURL(k,n)})});
+  [1,-1].forEach(d=>{const g=FLAVORS[(i+d+FLAVORS.length)%FLAVORS.length];new Image().src=canURL(g);g.fruit.split(' ').forEach(k=>new Image().src=fruitURL(k))});
 }
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(at+ +b.dataset.step,+b.dataset.step));
 addEventListener('keydown',e=>{if(scrollY>innerHeight*.6||e.target.matches('input'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();show(at+d,d)}});
