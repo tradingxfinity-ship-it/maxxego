@@ -14,18 +14,18 @@ const phones=[[front,0,parts],[$('.mate.l'),5,f=>[can(f)]],[$('.mate.r'),1,f=>[c
 const load=(p,i)=>{i=(i+p.plus)%N;if(!p.kept.has(i)){const m=p.make(FLAVORS[i]);p.kept.set(i,Promise.all(m.map(x=>(x.firstChild||x).decode().catch(()=>{}))).then(()=>m))}return p.kept.get(i)};
 
 // ---- the turning can: it stays in the middle of the front phone and spins like a showpiece ----
-const SPINS=[],small=matchMedia('(max-width:820px),(pointer:coarse)').matches,sheets=new Map;
-const sheet=i=>{const id=FLAVORS[i].id;if(calm||!SPINS.includes(id))return;
+const small=matchMedia('(max-width:820px),(pointer:coarse)').matches,sheets=new Map;
+const sheet=i=>{const id=FLAVORS[i].id;if(calm)return;
   if(!sheets.has(i)){const s={};sheets.set(i,s);fetch(`img/spin/${small?'small/':''}${id}.webp?v=2`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(sheets.get(i)===s)s.pic=b;else b.close()}).catch(()=>{})}return sheets.get(i)};
 const tidy=()=>sheets.forEach((s,i)=>{if(i!==at&&i!==(at+1)%N){if(s.pic)s.pic.close();sheets.delete(i)}});   // keeps only this can and the next in memory
 let looping=0,born=0;
-// how many turns it has made after t milliseconds: two quick ones that slow down as it comes to face you, a rest, then two smooth ones, and so on
-const turns=t=>{const n=Math.floor(t/EVERY),k=Math.min(1,(t%EVERY)/(n?2900:2500));return n?2*(k<.5?4*k*k*k:1-(2-2*k)**3/2):2*(1-(1-k)**3)};
+// how many turns it has made after t milliseconds: two that slow down as it comes round to face you, a short rest, then two smooth ones, and so on
+const turns=t=>{const n=Math.floor(t/EVERY),k=Math.min(1,(t%EVERY)/(n?3700:3500));return n?2*(k<.5?2*k*k:1-2*(1-k)**2):2*(1-(1-k)**2)};
 function spin(now){looping=0;if(!seen||calm||document.hidden||at<0)return;looping=requestAnimationFrame(spin);
   const el=phones[0].can,s=sheets.get(at);if(!el||!s||!s.pic)return;if(!born)born=now;
   const n=Math.round(turns(now-born)*36)%36;if(el.n===n)return;el.n=n;
   let cv=el.querySelector('canvas');if(!cv){cv=document.createElement('canvas');cv.width=s.pic.width/9;cv.height=s.pic.height/4;el.append(cv)}
-  if(n){const w=cv.width,h=cv.height,x=cv.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(s.pic,n%9*w,(n/9|0)*h,w,h,0,0,w,h)}
+  if(n){const w=cv.width,h=cv.height,x=cv.getContext('2d',{willReadFrequently:true});x.clearRect(0,0,w,h);x.drawImage(s.pic,n%9*w,(n/9|0)*h,w,h,0,0,w,h)}
   el.classList.toggle('turning',n>0)}   // facing you, it shows the sharp still
 const go=()=>{if(!looping)looping=requestAnimationFrame(spin)};
 
