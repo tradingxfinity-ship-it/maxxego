@@ -4,7 +4,7 @@
 (()=>{
 const club=document.querySelector('.club'),$=s=>club.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,EVERY=4400,N=FLAVORS.length;
 const front=$('.lead'),bar=$('.time i'),who=$('.who'),form=$('.join'),out=$('.reply');
-let at=-1,picked=-1,seen=false,timer,job=0,run;
+let at=-1,picked=-1,seen=false,timer,job=0,run,lap=0;
 const pic=(src,cls,w,h)=>{const i=new Image(w,h);i.src=src;i.className=cls;i.alt='';i.draggable=false;return i};
 const can=f=>{const c=document.createElement('div');c.className='c';c.append(pic(`img/podium/cans/${f.id}.webp?can=2`,'',400,941));return c};
 const parts=f=>{const[a=f.star,b=f.star]=[...new Set(f.fruit.split(' ').map(k=>k.replace(/[~@*].*/,'')))].filter(k=>k!==f.star);
@@ -16,7 +16,7 @@ const load=(p,i)=>{i=(i+p.plus)%N;if(!p.kept.has(i)){const m=p.make(FLAVORS[i]);
 // ---- the turning can: it stays in the middle of the front phone and spins like a showpiece ----
 const small=matchMedia('(max-width:820px),(pointer:coarse)').matches,sheets=new Map;
 const sheet=i=>{const id=FLAVORS[i].id;if(calm)return;
-  if(!sheets.has(i)){const s={};sheets.set(i,s);fetch(`img/spin/${small?'small/':''}${id}.webp?v=2`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(sheets.get(i)===s)s.pic=b;else b.close()}).catch(()=>{})}return sheets.get(i)};
+  if(!sheets.has(i)){const s={};sheets.set(i,s);s.ready=fetch(`img/spin/${small?'small/':''}${id}.webp?v=2`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(sheets.get(i)===s)s.pic=b;else b.close()}).catch(()=>{if(sheets.get(i)===s)setTimeout(()=>{if(sheets.get(i)===s){sheets.delete(i);if(i===at)sheet(i)}},1500)})}return sheets.get(i)};
 const tidy=()=>sheets.forEach((s,i)=>{if(i!==at&&i!==(at+1)%N){if(s.pic)s.pic.close();sheets.delete(i)}});   // keeps only this can and the next in memory
 let looping=0,born=0;
 // how many turns it has made after t milliseconds: two that slow down as it comes round to face you, a short rest, then two smooth ones, and so on
@@ -52,9 +52,13 @@ function love(n){if(calm)return;for(let k=0;k<n;k++){const h=heart.cloneNode(tru
 $('.like').onclick=()=>love(6);
 
 // flip every few seconds, only while it is on screen and nothing is picked yet
-function next(){clearTimeout(timer);if(run){run.cancel();run=null}club.classList.toggle('playing',seen&&!document.hidden);
+function next(){const me=++lap;clearTimeout(timer);if(run){run.cancel();run=null}club.classList.toggle('playing',seen&&!document.hidden);
   if(!seen||calm||document.hidden)return;go();if(picked>=0)return;
-  run=bar.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:EVERY});timer=setTimeout(()=>{show((at+1)%N);next()},EVERY)}
+  run=bar.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:EVERY,fill:'forwards'});
+  // on a slow connection it stays on this flavor until this can has had its spin and the next one is ready to
+  const wait=t=>new Promise(r=>setTimeout(r,t)),here=at;
+  timer=setTimeout(async()=>{await Promise.race([Promise.all([sheet(here<0?0:here)?.ready,sheet((at+1)%N)?.ready]),wait(30000)]);await wait(80);if(me!==lap)return;   // a moment for the spin to start
+    const left=born?born+3600-performance.now():0;if(left>0)await wait(left);if(me===lap){show((at+1)%N);next()}},EVERY)}
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();sheet(0);show(0)}},{rootMargin:'100% 0px'}).observe(club);
 new IntersectionObserver(e=>{const was=seen;seen=e.at(-1).isIntersecting;next();if(seen&&at>=0&&picked<0)sheet((at+1)%N);
   // the first time you see it, the two phones behind fan out
