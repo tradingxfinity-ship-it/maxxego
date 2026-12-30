@@ -12,10 +12,14 @@ const SPOTS=[
  [-53,42,27,-24,'front',.75,42,'1,1,0']];
 // Flat slices get an edge in the color of their rind and spin in space.
 const RIND={bloodorange:'#C9630F',kiwi:'#5E4A20',lime:'#5F8F1A',pineapple:'#D9921B'};
+// the shadow, blur and edge of one piece; u = 1% of the can's height
+const PAD=6.5,look=(k,s,slice,u)=>{const n=x=>`calc(${u}*${x})`;return[slice&&`drop-shadow(${n(.5)} ${n(.7)} 0 ${RIND[k.split('-')[0]]})`,s[5]&&`blur(${n(s[5])})`,s[4]==='front'&&`drop-shadow(0 ${n(1)} ${n(2.4)} rgba(26,15,31,.4))`].filter(Boolean).join(' ')};
+window.HERO={SPOTS,PAD,look};   // for paint.mjs
 let at=-1,busy=0;
-// Phones get smaller pictures: iPhones paint a picture as a blank white box when they run short of memory.
-const phone=matchMedia('(max-width:820px)'),narrow=matchMedia('(max-width:560px)'),size=()=>phone.matches?'small/':'';
-const fruitURL=k=>`img/fruit/${size()}${k.replace(/[~@*].*/,'')}.webp`,canURL=f=>`img/hero/${size()}${f.id}.webp`,dropsURL=f=>`img/drops/${size()}${f.id}.webp`;
+// Phones and tablets get smaller pictures with the shadow and blur painted in (3d/podium/paint.mjs makes them).
+// iPhones draw a white box when blur() and drop-shadow() are used together on a moving picture, so there must be no filters here on touch screens.
+const phone=matchMedia('(max-width:820px),(pointer:coarse)'),narrow=matchMedia('(max-width:560px)'),size=()=>phone.matches?'small/':'';
+const fruitURL=(f,k,i)=>phone.matches?`img/hero/painted/${f.id}-${i}.webp`:`img/fruit/${k.replace(/[~@*].*/,'')}.webp`,canURL=f=>`img/hero/${phone.matches?'painted/':''}${f.id}.webp`,dropsURL=f=>`img/drops/${size()}${f.id}.webp`;
 const pieces=f=>f.fruit.split(' ').slice(0,narrow.matches?4:9);   // narrow screens have no room for the outer three
 // Every picture has a see-through corner. If the corner is solid, or there is no picture at all, it came out blank: get it again, and leave it out if that fails too.
 const dot=document.createElement('canvas');dot.width=dot.height=1;const peek=dot.getContext('2d',{willReadFrequently:true});
@@ -27,13 +31,13 @@ FLAVORS.forEach((f,i)=>{const b=document.createElement('button');b.type='button'
 
 const wrap=(e,c)=>{const w=document.createElement('i');w.className=c;w.append(e);return w};
 function place(f){
-  const d=new Image();d.src=dropsURL(f);d.alt='';d.draggable=false;d.className='drops';d.style.cssText='--dx:0;--dy:0;--s:168;--r:0deg;--m:1;--b:0;--spin:0deg;--axis:1,0,0';
+  const d=new Image();d.src=dropsURL(f);d.alt='';d.draggable=false;d.className='drops';d.style.cssText='--dx:0;--dy:0;--s:168;--r:0deg;--m:1;--spin:0deg;--axis:1,0,0';
   return [[d,'back']].concat(pieces(f).map((t,i)=>{
     // name, then optionally ~ to mirror, @turn and *size to adjust the spot
     const [,k,flip,turn,size]=t.match(/^([\w-]+)(~?)(?:@(-?\d+))?(?:\*([\d.]+))?$/),s=SPOTS[i],im=new Image();
     const slice=/^(bloodorange-\d|kiwi-1|lime-1|pineapple-2)$/.test(k);
-    im.src=fruitURL(k);im.alt='';im.draggable=false;im.className=(i>3?'side ':'')+(slice?'slice':'');
-    im.style.cssText=`--dx:${s[0]};--dy:${s[1]};--s:${s[2]*(size||1)};--r:${turn??s[3]}deg;--m:${flip?-1:1};--b:${s[5]};--spin:${slice?s[6]:0}deg;--axis:${s[7]};--rind:${RIND[k.split('-')[0]]||'transparent'}`;
+    im.src=fruitURL(f,k,i);im.alt='';im.draggable=false;im.className=(i>3?'side ':'')+(slice?'slice':'');
+    im.style.cssText=`--dx:${s[0]};--dy:${s[1]};--s:${s[2]*(size||1)+(phone.matches?2*PAD:0)};--r:${turn??s[3]}deg;--m:${flip?-1:1};--spin:${slice?s[6]:0}deg;--axis:${s[7]};`;if(!phone.matches)im.style.filter=look(k,s,slice,'var(--u)');
     return[im,s[4]]}));
 }
 let sweep=null,color='';
@@ -62,7 +66,7 @@ async function show(i,dir,auto){
   $('.flavor').setAttribute('aria-live',auto?'off':'polite');   // screen readers only hear the changes someone asked for
   const f=FLAVORS[i],first=at<0,me=++busy;dir=dir||(i>at?1:-1);at=i;
   [...shelf.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
-  const can=new Image();can.src=canURL(f);can.alt=`${f.name} can`;can.draggable=false;
+  const can=new Image();can.src=canURL(f);can.alt=`${f.name} can`;can.draggable=false;if(phone.matches)can.className='painted';
   const parts=place(f);await unpack(can);if(me!==busy)return;
   await Promise.race([unpackAll(parts.map(p=>p[0])),new Promise(r=>setTimeout(r,400))]);   // unpack the pictures before anything moves
   if(me!==busy)return;
@@ -85,7 +89,7 @@ async function show(i,dir,auto){
     fruit.forEach((e,j)=>e.animate([{transform:`rotate(${dir*-70}deg) scale(.05)`,opacity:0},{opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:800,delay:wait+240+j*22,easing:'cubic-bezier(.15,1.3,.35,1)',fill:'backwards'}));
     $('.flavor').animate([{transform:`translateX(${dir*36}px)`,opacity:0},{transform:'none',opacity:1}],{duration:420,delay:wait+120,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'});
   }
-  [1,-1].forEach(d=>{const g=FLAVORS[(i+d+FLAVORS.length)%FLAVORS.length];new Image().src=canURL(g);new Image().src=dropsURL(g);pieces(g).forEach(k=>new Image().src=fruitURL(k))});
+  [1,-1].forEach(d=>{const g=FLAVORS[(i+d+FLAVORS.length)%FLAVORS.length];new Image().src=canURL(g);new Image().src=dropsURL(g);pieces(g).forEach((k,j)=>new Image().src=fruitURL(g,k,j))});
 }
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(at+ +b.dataset.step,+b.dataset.step));
 addEventListener('keydown',e=>{if(scrollY>innerHeight*.6||e.target.matches('input'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();show(at+d,d)}});

@@ -74,14 +74,12 @@ h1 span{display:block}
 .stage{height:calc(var(--can)*1.25);aspect-ratio:1;transform:translate(-50%,-50%) rotate(15deg)}
 .spin{position:absolute;inset:0}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--can)*.012) calc(var(--can)*.03) rgba(26,15,31,.38))}
+.stage img.painted{inset:-8.5%;width:117%;height:117%;filter:none}
 .burst{pointer-events:none;--u:calc(var(--can)/100)}
 /* .bit = a point in the middle of the can; growing it throws its fruit outwards */
 .bit{position:absolute;left:0;top:0;width:0;height:0}
-.burst img{position:absolute;width:calc(var(--s)*var(--u));height:calc(var(--s)*var(--u));left:calc(var(--s)*var(--u)*-.5);top:calc(var(--s)*var(--u)*-.5);object-fit:contain;transform:translate(calc(var(--dx)*var(--u)),calc(var(--dy)*var(--u))) rotate(var(--r)) scaleX(var(--m));filter:blur(calc(var(--b)*var(--u)))}
+.burst img{position:absolute;width:calc(var(--s)*var(--u));height:calc(var(--s)*var(--u));left:calc(var(--s)*var(--u)*-.5);top:calc(var(--s)*var(--u)*-.5);object-fit:contain;transform:translate(calc(var(--dx)*var(--u)),calc(var(--dy)*var(--u))) rotate(var(--r)) scaleX(var(--m))}
 .burst img.slice{transform:translate(calc(var(--dx)*var(--u)),calc(var(--dy)*var(--u))) perspective(calc(var(--u)*90)) rotate3d(var(--axis),var(--spin)) rotate(var(--r)) scaleX(var(--m))}
-.burst.front img{filter:blur(calc(var(--b)*var(--u))) drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2.4) rgba(26,15,31,.4))}
-.burst img.slice{filter:drop-shadow(calc(var(--u)*.5) calc(var(--u)*.7) 0 var(--rind)) blur(calc(var(--b)*var(--u)))}
-.burst.front img.slice{filter:drop-shadow(calc(var(--u)*.5) calc(var(--u)*.7) 0 var(--rind)) blur(calc(var(--b)*var(--u))) drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2.4) rgba(26,15,31,.4))}
 
 .shelf{height:var(--shelf);padding:0 calc(var(--gut) - 10px);background:#fff;display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
 .shelf button{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 10px;text-align:left;font-weight:600;font-size:13px;line-height:1.15;transition:background-color .2s}
