@@ -110,14 +110,14 @@ section h3{font-weight:800;font-stretch:112%;font-size:clamp(20px,1.6vw,28px);le
 .say p:first-child{font-weight:800;font-stretch:108%;font-size:1.25em;line-height:1.2;letter-spacing:-.015em}
 
 /* Tumbling cans: --px/--py = centre in % of the pile, --s = size in % of its width */
-.can{overflow:hidden;background:linear-gradient(#C9F58E,#F4FCDF);min-height:min(var(--fold),62vw);padding:clamp(40px,4vw,72px) 0 clamp(40px,4vw,72px) var(--gut);display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:center}
+.can{overflow:hidden;background:linear-gradient(#C9F58E,#F4FCDF);padding:calc(var(--fold)*.095) var(--gut) calc(var(--fold)*.08);display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center}
 .pitch{position:relative;z-index:2}
 .pitch h2{color:var(--red);font-size:clamp(38px,4.3vw,84px)}
 .pitch h2 span{display:block;white-space:nowrap}
 .pitch p{max-width:24em;margin-top:clamp(18px,1.7vw,30px);font-size:clamp(17px,1.35vw,23px);line-height:1.42;font-weight:500}
 .go{display:inline-block;margin-top:clamp(22px,2.2vw,38px);background:var(--red);color:#fff;font-weight:700;font-size:18px;padding:17px 26px}
 .go:hover{background:#b51e30}
-.pile{position:relative;aspect-ratio:955/720;width:min(100%,calc(var(--fold)*1.17));min-width:min(100%,560px);justify-self:center;container-type:inline-size}
+.pile{position:relative;aspect-ratio:955/720;width:min(100%,calc(var(--fold)*.96));justify-self:center;container-type:inline-size}
 .pile img{position:absolute;left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--s)*1%);height:auto;transform:translate(-50%,-50%) rotate(var(--r))}
 .pile .f{aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 1.2cqw 1cqw rgba(26,15,31,.2))}
 .pile .c{filter:drop-shadow(0 1.6cqw 1.5cqw rgba(26,15,31,.3))}
@@ -162,8 +162,8 @@ footer{background:var(--ink);color:#fff;padding:clamp(48px,5vw,90px) var(--gut) 
   .wall{grid-template-columns:1fr 1fr}.wall button{height:min(96vw,520px)}.wall img:not(.star){top:35%;height:104%}
   @media (min-width:561px){.wall button{height:min(66vw,470px)}.wall img:not(.star){top:29%;height:122%}}
   .say,.inside,.top,.cols{grid-template-columns:minmax(0,1fr)}
-  .can{grid-template-columns:minmax(0,1fr);min-height:0;padding:var(--pad) 0 56px;gap:clamp(56px,11vw,96px)}.pitch{padding:0 var(--gut)}.pitch h2{font-size:clamp(38px,9vw,72px)}
-  .pile{width:104%;min-width:0}
+  .can{grid-template-columns:minmax(0,1fr);padding:calc(var(--fold)*.05) 0 calc(var(--fold)*.06);gap:calc(var(--fold)*.06)}.pitch{padding:0 var(--gut)}.pitch h2{font-size:clamp(38px,9vw,72px)}
+  .pile{width:min(104%,calc(var(--fold)*.94 - 225px))}
   .list{padding:var(--pad) var(--gut) 24px}.lid{width:min(84vw,600px)}
   .crowd{height:62vw;margin-top:44px}.crowd img{margin:0 -4.2vw}
   .story h2{font-size:clamp(38px,10.4vw,84px)}
