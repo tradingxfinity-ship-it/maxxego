@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#D5273A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="style.css?v=81">
+<link rel="stylesheet" href="style.css?v=82">
 </head>
 <body id="top">
 <header class="bar" data-tone="hero">
@@ -157,11 +157,13 @@
 <section class="club" id="ambassadors">
   <div class="call">
     <h2 class="big"><span>Put your ego</span> <span>on TikTok.</span></h2>
-    <p>Apply to be a Maxx Ego ambassador. Pick your flavor, make TikToks, show off.</p>
+    <p>Apply to be a Maxx Ego ambassador.</p>
   </div>
-  <!-- A pretend TikTok feed. The handle and flavor from the form show up on it (club.js). -->
+  <!-- Three phones playing a pretend TikTok feed. The handle and flavor from the form show up on the front one (club.js). -->
   <div class="feed" aria-hidden="true">
-    <div class="phone">
+    <div class="phone mate l"><div class="screen"></div><div class="cast"></div></div>
+    <div class="phone mate r"><div class="screen"></div><div class="cast"></div></div>
+    <div class="phone lead">
       <i class="slab a"></i><i class="slab b"></i>
       <div class="screen"></div>
       <p class="tabs"><span>Following</span><span>For You</span></p>
@@ -176,13 +178,22 @@
     </div>
   </div>
   <form class="join" novalidate>
-    <div class="ask"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
-    <div class="ask at-sign"><label for="c-tok">TikTok handle</label><input id="c-tok" name="tiktok" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="yourhandle" required></div>
-    <div class="ask full"><label for="c-mail">Email</label><input id="c-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-    <fieldset class="full"><legend>Your flavor: <b class="mine">pick one</b></legend><div class="cans"></div></fieldset>
-    <label class="adult"><input type="checkbox" name="adult" required><span>I’m 18 or older</span></label>
-    <button type="submit" class="send"><span>Apply now</span></button>
-    <p class="reply full" role="status"></p>
+    <div class="step here">
+      <label for="c-tok">What’s your TikTok?</label>
+      <div class="handle"><b aria-hidden="true">@</b><input id="c-tok" name="tiktok" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="yourhandle" required></div>
+      <fieldset><legend>Your flavor: <b class="mine">pick one</b></legend><div class="cans"></div></fieldset>
+      <button type="submit" class="send"><span>Next</span></button>
+    </div>
+    <div class="step" inert>
+      <p class="hey">Looking good, <b class="you"></b></p>
+      <div class="pair">
+        <div class="ask"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="ask"><label for="c-mail">Email</label><input id="c-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      </div>
+      <label class="adult"><input type="checkbox" name="adult" required><span>I’m 18 or older</span></label>
+      <div class="ends"><button type="submit" class="send"><span>Apply now</span></button><button type="button" class="again">Go back</button></div>
+    </div>
+    <p class="reply" role="status"></p>
   </form>
 </section>
 
@@ -226,12 +237,12 @@
   </div>
 </footer>
 <noscript>Turn on JavaScript to flip through the flavors.</noscript>
-<script src="flavors.js?v=81"></script>
-<script src="hero.js?v=81"></script>
-<script src="fall.js?v=81"></script>
-<script src="page.js?v=81"></script>
-<script src="motion.js?v=81"></script>
-<script src="club.js?v=81"></script>
-<script src="nav.js?v=81"></script>
+<script src="flavors.js?v=82"></script>
+<script src="hero.js?v=82"></script>
+<script src="fall.js?v=82"></script>
+<script src="page.js?v=82"></script>
+<script src="motion.js?v=82"></script>
+<script src="club.js?v=82"></script>
+<script src="nav.js?v=82"></script>
 </body>
 </html>
