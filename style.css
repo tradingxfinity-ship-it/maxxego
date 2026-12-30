@@ -140,9 +140,15 @@ dd{margin:.25em 0 calc(var(--fold)*.024);font-size:clamp(16px,1.15vw,19px);font-
 .shop{overflow:hidden;background:#F9B9C0;padding:calc(var(--fold)*.06) 0 calc(var(--fold)*.02)}
 .top{padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
 .top h2{font-size:clamp(38px,min(5.4vw,calc(var(--fold)*.13)),100px)}
-.top ul{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,56px)}
-.top li p{margin-top:.4em;font-size:clamp(16px,1.15vw,19px);font-weight:500;line-height:1.4}
-.podium{position:relative;aspect-ratio:80/34.4;width:min(98%,calc(var(--fold)*1.84));margin:calc(var(--fold)*.012) auto 0}
+/* two shop-door signs on cords, in the colors of the two cans that land below */
+.signs{display:grid;grid-template-columns:repeat(2,minmax(0,250px));justify-content:end;gap:clamp(14px,2.4vw,44px);align-self:end}
+.signs li{position:relative;padding:clamp(12px,1.15vw,20px) 10px clamp(13px,1.25vw,22px);border-radius:12px;text-align:center;background:var(--red);color:#fff;transform:rotate(-3deg);transform-origin:50% -34px;box-shadow:0 10px 18px rgba(120,20,40,.24);transition:transform .5s cubic-bezier(.3,1.9,.5,1)}
+.signs li+li{background:#FFD60A;color:var(--ink);transform:rotate(2.5deg)}
+.signs li:hover{transform:rotate(3deg)}.signs li+li:hover{transform:rotate(-3deg)}
+.signs li::before{content:"";position:absolute;left:50%;bottom:calc(100% - 9px);width:112px;height:43px;margin-left:-56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 43'%3E%3Cpath d='M6 38 56 6l50 32' fill='none' stroke='%231A0F1F' stroke-width='2.5'/%3E%3Ccircle cx='56' cy='6' r='5' fill='%231A0F1F'/%3E%3Ccircle cx='6' cy='38' r='4' fill='%231A0F1F'/%3E%3Ccircle cx='106' cy='38' r='4' fill='%231A0F1F'/%3E%3C/svg%3E") no-repeat}
+.signs h3{font-weight:900;font-stretch:118%;font-size:clamp(21px,2.1vw,38px);letter-spacing:-.035em;line-height:1}
+.signs p{margin-top:.35em;font-size:clamp(15px,1.2vw,20px);font-weight:600;line-height:1.2}
+.podium{position:relative;aspect-ratio:80/34.4;width:min(98%,calc(var(--fold)*1.8));margin:calc(var(--fold)*.012) auto 0}
 .set{position:absolute;inset:0;width:100%;height:100%}
 .on{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:auto}
 .ready .lands{visibility:hidden}.ready .lands.here{visibility:visible}
@@ -173,7 +179,7 @@ footer{background:var(--ink);color:#fff;padding:clamp(48px,5vw,90px) var(--gut) 
   .can{grid-template-columns:minmax(0,1fr);padding:calc(var(--fold)*.05) 0 calc(var(--fold)*.06);gap:calc(var(--fold)*.06)}.pitch{padding:0 var(--gut)}.pitch h2{font-size:clamp(38px,9vw,72px)}
   .pile{width:min(104%,calc(var(--fold)*.94 - 225px))}
   .inside{min-height:0}.list{padding:calc(var(--fold)*.06) var(--gut) 0}.list h2{font-size:clamp(38px,10vw,72px)}.duo{height:min(calc(var(--fold)*.62),118vw);--h:min(calc(var(--fold)*.6),114vw)}.duo i{left:29%}.duo i+i{--h:min(calc(var(--fold)*.53),100vw);left:71%}
-  .shop{padding:calc(var(--fold)*.045) 0 calc(var(--fold)*.012)}.top{gap:12px}.top h2{font-size:clamp(38px,10.4vw,72px)}.podium{aspect-ratio:37/63;width:min(100%,calc((var(--fold)*.91 - 124px)*.587));margin-inline:auto;margin-top:calc(var(--fold)*.024)}.on{left:calc(var(--X)*1%);top:calc(var(--Y)*1%);width:calc(var(--W)*1%)}
+  .shop{padding:calc(var(--fold)*.045) 0 calc(var(--fold)*.012)}.top{gap:46px}.signs{justify-content:start;align-self:start}.top h2{font-size:clamp(38px,10.4vw,72px)}.podium{aspect-ratio:37/63;width:min(100%,calc((var(--fold)*.91 - 152px)*.587));margin-inline:auto;margin-top:calc(var(--fold)*.024)}.on{left:calc(var(--X)*1%);top:calc(var(--Y)*1%);width:calc(var(--W)*1%)}
   .story h2{font-size:clamp(38px,10.4vw,84px)}
   .show-air{width:min(100%,640px);aspect-ratio:100/140;margin-top:10px}
   .show-air>img:not(.mound){left:calc(var(--X)*1%);top:calc(var(--Y)*1%);width:calc(var(--L)*1.25cqw);transform:translate(-50%,-50%) rotate(var(--A))}
@@ -182,3 +188,5 @@ footer{background:var(--ink);color:#fff;padding:clamp(48px,5vw,90px) var(--gut) 
 @media (max-width:460px){.field{flex-direction:column;gap:10px}input{flex:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:600px) and (max-width:820px){.podium{width:min(100%,calc((var(--fold)*.91 - 186px)*.587))}}
+@media (prefers-reduced-motion:reduce){.signs li{transition:none}}
