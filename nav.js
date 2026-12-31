@@ -19,9 +19,9 @@ document.querySelectorAll('.picks').forEach(box=>FLAVORS.forEach((f,i)=>{
   b.innerHTML=`${f.name}<img src="img/mini/${f.id}.webp?can=3" alt="" draggable="false">`;b.onclick=()=>{drop(false);menu(false);goToFlavor(i)};box.append(b)}));
 
 // Those start as the tiny pictures the page already has. The sharp ones come once the page has loaded, or as soon as someone reaches for the bar.
-let sharp=false;const sharpen=()=>{if(sharp)return;sharp=true;document.querySelectorAll('.picks').forEach(box=>{if(getComputedStyle(box.closest('.tray,.sheet')).display==='none')return;
-  [...box.children].forEach(async(b,i)=>{const src=`img/menu/${FLAVORS[i].id}.webp`,im=new Image();im.src=src;try{await im.decode();b.querySelector('img').src=src}catch{}})})};
-const soon=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(sharpen),1200);
+let sharp=false;const sharpen=now=>{if(sharp)return;sharp=true;document.querySelectorAll('.picks').forEach(box=>{if(getComputedStyle(box.closest('.tray,.sheet')).display==='none')return;
+  [...box.children].forEach(async(b,i)=>{const src=`img/menu/${FLAVORS[i].id}.webp`,im=new Image();if(now)im.fetchPriority='high';im.src=src;try{await im.decode();b.querySelector('img').src=src}catch{}})})};
+const soon=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>sharpen()),1200);
 if(document.readyState==='complete')soon();else addEventListener('load',soon);
 bar.addEventListener('pointerenter',sharpen,{once:true});bar.addEventListener('pointerdown',sharpen,{once:true});bar.addEventListener('focusin',sharpen,{once:true});
 
