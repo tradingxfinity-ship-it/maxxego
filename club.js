@@ -6,7 +6,7 @@ const club=document.querySelector('.club'),$=s=>club.querySelector(s),calm=match
 const front=$('.lead'),bar=$('.time i'),who=$('.who'),form=$('.join'),out=$('.reply');
 let at=-1,picked=-1,seen=false,timer,job=0,run,lap=0;
 const pic=(src,cls,w,h)=>{const i=new Image(w,h);i.src=src;i.className=cls;i.alt='';i.draggable=false;return i};
-const can=f=>{const c=document.createElement('div');c.className='c';c.append(pic(`img/podium/cans/${f.id}.webp?can=3`,'',400,941));return c};
+const can=f=>{const c=document.createElement('div');c.className='c';c.append(pic(`img/podium/cans/${f.id}.webp?can=4`,'',400,941));return c};
 const parts=f=>{const[a=f.star,b=f.star]=[...new Set(f.fruit.split(' ').map(k=>k.replace(/[~@*].*/,'')))].filter(k=>k!==f.star);
   return[can(f),pic(`img/fruit/small/${f.star}.webp`,'f1'),pic(`img/fruit/small/${a}.webp`,'f2'),pic(`img/fruit/small/${b}.webp`,'f3')]};
 // the right-hand phone shows what is up next; each phone keeps its own pictures, unpacked before they move
@@ -16,7 +16,7 @@ const load=(p,i)=>{i=(i+p.plus)%N;if(!p.kept.has(i)){const m=p.make(FLAVORS[i]);
 // ---- the turning can: it stays in the middle of the front phone and spins like a showpiece ----
 const small=matchMedia('(max-width:820px),(pointer:coarse)').matches,sheets=new Map;
 const sheet=i=>{const id=FLAVORS[i].id;if(calm)return;
-  if(!sheets.has(i)){const s={};sheets.set(i,s);s.ready=fetch(`img/spin/${small?'small/':''}${id}.webp?v=3`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(sheets.get(i)===s)s.pic=b;else b.close()}).catch(()=>{if(sheets.get(i)===s)setTimeout(()=>{if(sheets.get(i)===s){sheets.delete(i);if(i===at)sheet(i)}},1500)})}return sheets.get(i)};
+  if(!sheets.has(i)){const s={};sheets.set(i,s);s.ready=fetch(`img/spin/${small?'small/':''}${id}.webp?v=4`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(sheets.get(i)===s)s.pic=b;else b.close()}).catch(()=>{if(sheets.get(i)===s)setTimeout(()=>{if(sheets.get(i)===s){sheets.delete(i);if(i===at)sheet(i)}},1500)})}return sheets.get(i)};
 const tidy=()=>sheets.forEach((s,i)=>{if(i!==at&&i!==(at+1)%N){if(s.pic)s.pic.close();sheets.delete(i)}});   // keeps only this can and the next in memory
 let looping=0,born=0;
 // how many turns it has made after t milliseconds: two that slow down as it comes round to face you, a short rest, then two smooth ones, and so on
@@ -68,7 +68,7 @@ document.addEventListener('visibilitychange',next);
 // ---- the form ----
 const cans=$('.cans'),[one,two]=club.querySelectorAll('.step'),tok=$('#c-tok'),name=$('#c-name'),mail=$('#c-mail'),adult=$('.adult input');
 FLAVORS.forEach((f,i)=>{const l=document.createElement('label');l.style.setProperty('--tile',f.bg==='#FFD60A'?'#fff':f.bg);l.title=f.name;
-  l.innerHTML=`<input type="radio" name="flavor" value="${f.id}" aria-label="${f.name}"><img src="img/mini/${f.id}.webp?can=3" srcset="img/mini/${f.id}.webp?can=3 2x,img/menu/${f.id}.webp 3x" alt="" width="85" height="230" loading="lazy" draggable="false">`;
+  l.innerHTML=`<input type="radio" name="flavor" value="${f.id}" aria-label="${f.name}"><img src="img/mini/${f.id}.webp?can=4" srcset="img/mini/${f.id}.webp?can=4 2x,img/menu/${f.id}.webp?can=4 3x" alt="" width="85" height="230" loading="lazy" draggable="false">`;
   l.firstChild.onchange=()=>{picked=i;$('.mine').textContent=f.name;out.textContent='';sheet(i);next();at===i?(born=0,love(3)):show(i)};cans.append(l)});
 const clean=v=>v.trim().replace(/^.*tiktok\.com\/@?/i,'').replace(/[?/].*$/,'').replace(/^@+/,'');
 tok.addEventListener('input',()=>{const t=clean(tok.value).slice(0,24)||'yourhandle';who.textContent='@'+t;$('.handle').classList.remove('bad');
