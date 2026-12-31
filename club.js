@@ -41,7 +41,7 @@ function swipe(p,f,now,wait,still){
   fruit.forEach((e,n)=>e.animate([{transform:'scale(.5)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:wait+200+n*70,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'}))}
 async function show(i){
   const me=++job,sets=await Promise.all(phones.map(p=>load(p,i)));if(me!==job||i===at)return;
-  const still=at<0||calm;at=i;born=0;$('.tag').textContent=`${FLAVORS[i].name} #MaxxEgo`;
+  const still=at<0||calm;at=i;born=0;$('.tag').textContent=`${FLAVORS[i].name} #Maxxego`;
   phones.forEach((p,n)=>swipe(p,FLAVORS[(i+p.plus)%N],sets[n],n*110,still));if(!still)love(3);
   sheet(i);go();tidy();if(picked<0){phones.forEach(p=>load(p,(i+1)%N));if(seen)sheet((i+1)%N)}}
 

@@ -243,7 +243,7 @@ footer{background:var(--ink);color:#fff;overflow:hidden;padding:clamp(44px,calc(
 .label dt,.label dd{margin:0;color:inherit;font-weight:800;font-stretch:100%;font-size:16px;letter-spacing:-.01em;line-height:1.1}
 .label .most{border-bottom-width:5px}.label .most dt,.label .most dd{font-weight:900;font-stretch:118%;font-size:30px;letter-spacing:-.04em}
 /* the name, with a can of the flavor you picked standing in the gap */
-.mark{--f:12.55vw;display:flex;align-items:flex-end;justify-content:space-between;margin-top:clamp(-30px,-1.2vw,0px);font-weight:900;font-stretch:125%;font-size:var(--f);line-height:.74;letter-spacing:-.05em;white-space:nowrap}
+.mark{--f:12.2vw;display:flex;align-items:flex-end;justify-content:space-between;margin-top:clamp(-30px,-1.2vw,0px);font-weight:900;font-stretch:125%;font-size:var(--f);line-height:.74;letter-spacing:-.05em;white-space:nowrap}
 .word{display:block;padding-bottom:.02em;margin-left:-.04em}.word span{display:inline-block}
 .stand{position:relative;flex:none;height:1.62em;aspect-ratio:400/941;margin:0 -.03em 0 .02em;letter-spacing:0;line-height:0;-webkit-tap-highlight-color:transparent}
 .stand img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 98%}
@@ -272,7 +272,7 @@ footer{background:var(--ink);color:#fff;overflow:hidden;padding:clamp(44px,calc(
 @media (prefers-reduced-motion:reduce){.signs li{transition:none}}
 @media (max-width:1080px){.cols{grid-template-columns:minmax(0,1fr) minmax(270px,320px)}.follow{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.warn{grid-column:2;grid-row:1/4;margin:0}.up{justify-self:start}.mark{margin-top:36px}}
 @media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr);gap:34px}.cols nav a{font-size:11.2vw}.label{order:2;margin:0 4px}.label h2{font-size:12.4vw}.follow{grid-row:auto;display:block;order:3}.warn{margin-top:18px}
-  .mark{--f:23.5vw;flex-wrap:wrap;row-gap:.1em;margin-top:44px}.word:first-child{width:100%}.stand{order:3;height:1.3em;margin-right:.14em}}
+  .mark{--f:12vw;margin-top:44px}.stand{height:1.9em}}
 @media (min-width:821px) and (max-width:1000px) and (min-aspect-ratio:1/1){.burst .far{display:none}h1{font-size:min(4.9vw,10.8svh)}}
 @media (min-width:821px) and (max-width:1000px){.bar{grid-template-columns:auto 1fr auto}.bar>nav{justify-content:center;gap:0}.link{padding:13px 12px;font-size:16px}.logo{font-size:24px}.picks button{font-size:13px;font-stretch:96%;padding-left:12px}.tray{height:200px}}
 

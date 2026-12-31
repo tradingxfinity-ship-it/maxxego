@@ -1,4 +1,4 @@
-# Maxx Ego website
+# Maxxego website
 
 A plain website: HTML, CSS and JavaScript, no build step. Open `index.html` to view it.
 
