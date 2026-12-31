@@ -68,7 +68,7 @@ document.addEventListener('visibilitychange',next);
 // ---- the form ----
 const cans=$('.cans'),[one,two]=club.querySelectorAll('.step'),tok=$('#c-tok'),name=$('#c-name'),mail=$('#c-mail'),adult=$('.adult input');
 FLAVORS.forEach((f,i)=>{const l=document.createElement('label');l.style.setProperty('--tile',f.bg==='#FFD60A'?'#fff':f.bg);l.title=f.name;
-  l.innerHTML=`<input type="radio" name="flavor" value="${f.id}" aria-label="${f.name}"><img src="img/mini/${f.id}.webp?can=3" alt="" width="85" height="230" loading="lazy" draggable="false">`;
+  l.innerHTML=`<input type="radio" name="flavor" value="${f.id}" aria-label="${f.name}"><img src="img/mini/${f.id}.webp?can=3" srcset="img/mini/${f.id}.webp?can=3 2x,img/menu/${f.id}.webp 3x" alt="" width="85" height="230" loading="lazy" draggable="false">`;
   l.firstChild.onchange=()=>{picked=i;$('.mine').textContent=f.name;out.textContent='';sheet(i);next();at===i?(born=0,love(3)):show(i)};cans.append(l)});
 const clean=v=>v.trim().replace(/^.*tiktok\.com\/@?/i,'').replace(/[?/].*$/,'').replace(/^@+/,'');
 tok.addEventListener('input',()=>{const t=clean(tok.value).slice(0,24)||'yourhandle';who.textContent='@'+t;$('.handle').classList.remove('bad');

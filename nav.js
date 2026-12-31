@@ -18,6 +18,13 @@ document.querySelectorAll('.picks').forEach(box=>FLAVORS.forEach((f,i)=>{
   const b=document.createElement('button');b.type='button';b.style.cssText=`--tile:${f.bg};--on-tile:${f.text};--i:${i}`;
   b.innerHTML=`${f.name}<img src="img/mini/${f.id}.webp?can=3" alt="" draggable="false">`;b.onclick=()=>{drop(false);menu(false);goToFlavor(i)};box.append(b)}));
 
+// Those start as the tiny pictures the page already has. The sharp ones come once the page has loaded, or as soon as someone reaches for the bar.
+let sharp=false;const sharpen=()=>{if(sharp)return;sharp=true;document.querySelectorAll('.picks').forEach(box=>{if(getComputedStyle(box.closest('.tray,.sheet')).display==='none')return;
+  [...box.children].forEach(async(b,i)=>{const src=`img/menu/${FLAVORS[i].id}.webp`,im=new Image();im.src=src;try{await im.decode();b.querySelector('img').src=src}catch{}})})};
+const soon=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(sharpen),1200);
+if(document.readyState==='complete')soon();else addEventListener('load',soon);
+bar.addEventListener('pointerenter',sharpen,{once:true});bar.addEventListener('pointerdown',sharpen,{once:true});bar.addEventListener('focusin',sharpen,{once:true});
+
 const drop=on=>{tray.classList.toggle('down',on);fl.setAttribute('aria-expanded',on)};
 let shut;const later=()=>{clearTimeout(shut);shut=setTimeout(()=>drop(false),180)};
 [fl,tray].forEach(e=>{e.addEventListener('pointerenter',p=>{if(p.pointerType==='mouse'){clearTimeout(shut);drop(true)}});e.addEventListener('pointerleave',p=>p.pointerType==='mouse'&&later())});
@@ -32,7 +39,7 @@ function menu(on){
 open.onclick=()=>menu(!bar.classList.contains('menu-on'));
 sheet.querySelectorAll('nav a').forEach((a,i)=>{a.style.setProperty('--i',i);a.addEventListener('click',()=>menu(false))});
 $('.logo').addEventListener('click',()=>menu(false));
-matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').addEventListener('change',()=>{menu(false);drop(false)});
+matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').addEventListener('change',()=>{menu(false);drop(false);sharp=false;sharpen()});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(bar.classList.contains('menu-on')){menu(false);open.focus()}if(tray.classList.contains('down')){drop(false);fl.focus()}});
 bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!tray.contains(e.relatedTarget)&&e.relatedTarget!==fl)drop(false)});
 document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))drop(false)});
