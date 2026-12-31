@@ -16,7 +16,7 @@ look();let wait;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeou
 // Ten cans to pick from, in the drop-down and in the phone menu.
 document.querySelectorAll('.picks').forEach(box=>FLAVORS.forEach((f,i)=>{
   const b=document.createElement('button');b.type='button';b.style.cssText=`--tile:${f.bg};--on-tile:${f.text};--i:${i}`;
-  b.innerHTML=`${f.name}<img src="img/mini/${f.id}.webp?can=2" alt="" draggable="false">`;b.onclick=()=>{drop(false);menu(false);goToFlavor(i)};box.append(b)}));
+  b.innerHTML=`${f.name}<img src="img/mini/${f.id}.webp?can=3" alt="" draggable="false">`;b.onclick=()=>{drop(false);menu(false);goToFlavor(i)};box.append(b)}));
 
 const drop=on=>{tray.classList.toggle('down',on);fl.setAttribute('aria-expanded',on)};
 let shut;const later=()=>{clearTimeout(shut);shut=setTimeout(()=>drop(false),180)};
@@ -40,13 +40,13 @@ document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))drop(fals
 // The small can in the bar and the big one in the footer follow the flavor you picked. Pressing the big one shows the next.
 const stand=$('.stand'),small=$('.now');let at=0,job=0;
 async function put(i,hop){
-  at=(i+FLAVORS.length)%FLAVORS.length;const me=++job,im=new Image();im.src=`img/podium/cans/${FLAVORS[at].id}.webp?can=2`;im.alt='';im.draggable=false;im.width=400;im.height=941;
+  at=(i+FLAVORS.length)%FLAVORS.length;const me=++job,im=new Image();im.src=`img/podium/cans/${FLAVORS[at].id}.webp?can=3`;im.alt='';im.draggable=false;im.width=400;im.height=941;
   if(hop||stand.dataset.near)await im.decode().catch(()=>{});else im.loading='lazy';if(me!==job)return;
   const old=[...stand.children];stand.append(im);
   if(!hop||calm){old.forEach(e=>e.remove());return}
   old.forEach(e=>e.animate([{transform:'none'},{transform:'translateY(-70%) rotate(-40deg) scale(.7)',opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=()=>e.remove());
   im.animate([{transform:'translateY(110%)'},{transform:'translateY(-9%)',offset:.55,easing:'ease-in'},{transform:'scale(1.05,.95)',offset:.8},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.4,1)'})}
 stand.onclick=()=>put(at+1,true);
-const flavor=i=>{small.src=`img/mini/${FLAVORS[i].id}.webp?can=2`;if(!calm)small.animate([{translate:'0 90%'},{translate:'0 0'}],{duration:450,easing:'cubic-bezier(.2,1.4,.4,1)'});put(i,false)};
+const flavor=i=>{small.src=`img/mini/${FLAVORS[i].id}.webp?can=3`;if(!calm)small.animate([{translate:'0 90%'},{translate:'0 0'}],{duration:450,easing:'cubic-bezier(.2,1.4,.4,1)'});put(i,false)};
 addEventListener('flavor',e=>flavor(e.detail));if(window.flavorNow>=0)flavor(flavorNow);   // the first can may be up before this file has loaded
 })();

@@ -19,7 +19,7 @@ let at=-1,busy=0;
 // Phones and tablets get smaller pictures with the shadow and blur painted in (3d/podium/paint.mjs makes them).
 // iPhones draw a white box when blur() and drop-shadow() are used together on a moving picture, so there must be no filters here on touch screens.
 const phone=matchMedia('(max-width:820px),(pointer:coarse)'),narrow=matchMedia('(max-width:560px)'),size=()=>phone.matches?'small/':'';
-const fruitURL=(f,k,i)=>phone.matches?`img/hero/painted/${f.id}-${i}.webp?can=2`:`img/fruit/${k.replace(/[~@*].*/,'')}.webp`,canURL=f=>`img/hero/${phone.matches?'painted/':''}${f.id}.webp?can=2`,dropsURL=f=>`img/drops/${size()}${f.id}.webp`;
+const fruitURL=(f,k,i)=>phone.matches?`img/hero/painted/${f.id}-${i}.webp?can=3`:`img/fruit/${k.replace(/[~@*].*/,'')}.webp`,canURL=f=>`img/hero/${phone.matches?'painted/':''}${f.id}.webp?can=3`,dropsURL=f=>`img/drops/${size()}${f.id}.webp`;
 const pieces=f=>f.fruit.split(' ').slice(0,narrow.matches?4:9);   // narrow screens have no room for the outer three
 // Every picture has a see-through corner. If the corner is solid, or there is no picture at all, it came out blank: get it again, and leave it out if that fails too.
 const dot=document.createElement('canvas');dot.width=dot.height=1;const peek=dot.getContext('2d',{willReadFrequently:true});
@@ -27,7 +27,7 @@ const sound=im=>{if(!im.naturalWidth)return false;try{peek.clearRect(0,0,1,1);pe
 async function unpack(im){const src=im.src;for(let n=0;n<3;n++){if(n)im.src=src+(src.includes('?')?'&':'?')+'again='+n;await im.decode().catch(()=>{});if(sound(im)){im.style.visibility='';return}im.style.visibility='hidden'}}
 async function unpackAll(list){if(!phone.matches)return Promise.all(list.map(unpack));for(const im of list)await unpack(im)}   // phones: one at a time
 const shelf=$('.shelf');
-FLAVORS.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.title=f.name;b.setAttribute('aria-label',f.name);b.innerHTML=`<img src="img/mini/${f.id}.webp?can=2" alt="" draggable="false"><span>${f.name}</span>`;b.style.cssText=`--tile:${f.bg};--on:${f.text}`;b.onclick=()=>show(i);shelf.append(b)});
+FLAVORS.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.title=f.name;b.setAttribute('aria-label',f.name);b.innerHTML=`<img src="img/mini/${f.id}.webp?can=3" alt="" draggable="false"><span>${f.name}</span>`;b.style.cssText=`--tile:${f.bg};--on:${f.text}`;b.onclick=()=>show(i);shelf.append(b)});
 
 const wrap=(e,c)=>{const w=document.createElement('i');w.className=c;w.append(e);return w};
 function place(f){
