@@ -25,7 +25,7 @@ const soon=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>sharp
 if(document.readyState==='complete')soon();else addEventListener('load',soon);
 bar.addEventListener('pointerenter',sharpen,{once:true});bar.addEventListener('pointerdown',sharpen,{once:true});bar.addEventListener('focusin',sharpen,{once:true});
 
-const drop=on=>{tray.classList.toggle('down',on);fl.setAttribute('aria-expanded',on)};
+const drop=on=>{if(on)sharpen(true);tray.classList.toggle('down',on);fl.setAttribute('aria-expanded',on)};
 let shut;const later=()=>{clearTimeout(shut);shut=setTimeout(()=>drop(false),180)};
 [fl,tray].forEach(e=>{e.addEventListener('pointerenter',p=>{if(p.pointerType==='mouse'){clearTimeout(shut);drop(true)}});e.addEventListener('pointerleave',p=>p.pointerType==='mouse'&&later())});
 // a mouse already opened it by hovering, so its click goes to the flavors; touch and keyboard open and close it
@@ -33,7 +33,7 @@ let by='';fl.addEventListener('pointerdown',e=>by=e.pointerType);
 fl.addEventListener('click',e=>{if(e.detail&&by==='mouse'){drop(false);$('#flavors').scrollIntoView()}else drop(!tray.classList.contains('down'))});
 
 function menu(on){
-  if(on===bar.classList.contains('menu-on'))return;
+  if(on===bar.classList.contains('menu-on'))return;if(on)sharpen(true);
   bar.classList.toggle('menu-on',on);open.setAttribute('aria-expanded',on);open.firstElementChild.textContent=on?'Close':'Menu';
   document.documentElement.style.overflow=on?'hidden':'';['main','footer'].forEach(s=>$(s).inert=on)}
 open.onclick=()=>menu(!bar.classList.contains('menu-on'));
