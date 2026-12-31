@@ -16,7 +16,7 @@ const load=(p,i)=>{i=(i+p.plus)%N;if(!p.kept.has(i)){const m=p.make(FLAVORS[i]);
 // ---- the turning can: it stays in the middle of the front phone and spins like a showpiece ----
 const small=matchMedia('(max-width:820px),(pointer:coarse)').matches,sheets=new Map;
 const sheet=i=>{const id=FLAVORS[i].id;if(calm)return;
-  if(!sheets.has(i)){const s={};sheets.set(i,s);s.ready=fetch(`img/spin/${small?'small/':''}${id}.webp?v=2`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(sheets.get(i)===s)s.pic=b;else b.close()}).catch(()=>{if(sheets.get(i)===s)setTimeout(()=>{if(sheets.get(i)===s){sheets.delete(i);if(i===at)sheet(i)}},1500)})}return sheets.get(i)};
+  if(!sheets.has(i)){const s={};sheets.set(i,s);s.ready=fetch(`img/spin/${small?'small/':''}${id}.webp?v=3`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(sheets.get(i)===s)s.pic=b;else b.close()}).catch(()=>{if(sheets.get(i)===s)setTimeout(()=>{if(sheets.get(i)===s){sheets.delete(i);if(i===at)sheet(i)}},1500)})}return sheets.get(i)};
 const tidy=()=>sheets.forEach((s,i)=>{if(i!==at&&i!==(at+1)%N){if(s.pic)s.pic.close();sheets.delete(i)}});   // keeps only this can and the next in memory
 let looping=0,born=0;
 // how many turns it has made after t milliseconds: two that slow down as it comes round to face you, a short rest, then two smooth ones, and so on
